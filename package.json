@@ -1,0 +1,1 @@
+{"name":"norikori-workout-mcp-edition","private":true,"version":"0.1.0","type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"esbuild":"0.28.2"}}

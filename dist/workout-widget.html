@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoriKori</title>
+  <style>
+    /* NoriKori ChatGPT Widgets v2 — sourced verbatim from design/tokens.json */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+  --tap-min: 44px;
+  --content-max-width: 960px;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-sunken: #F0EEE9;
+  --sidebar: #EFEDE8;
+  --border: #E4E1DA;
+  --text: #15171A;
+  --text-muted: #5F636A;
+  --primary: #F2643D;
+  --on-primary: #15171A;
+  --fitness: #F2643D;
+  --fitness-text: #B8431D;
+  --fitness-tint: rgba(242, 100, 61, 0.14);
+  --edition-success: #3FA36B;
+  --edition-success-text: #1E7A49;
+  --edition-success-tint: rgba(63, 163, 107, 0.16);
+  --edition-accent: #8372F2;
+  --edition-accent-text: #5846D6;
+  --edition-accent-tint: rgba(131, 114, 242, 0.14);
+  --on-accent: #15171A;
+  --positive: #1E7A49;
+  --on-positive: #FFFFFF;
+  --negative: #C42B1F;
+  --negative-text: #B52318;
+  --warning: #9A5B00;
+  --warning-tint: rgba(154, 91, 0, 0.12);
+  --negative-tint: rgba(196, 43, 31, 0.10);
+  --user-bubble: #ECE8FF;
+  --on-user-bubble: #15171A;
+  --hero-from: #FFEDE5;
+  --hero-to: #EFEBFF;
+  --floating: #FFFFFF;
+  --on-floating: #15171A;
+  --floating-border: #E2DED6;
+  --selected: #ECE8FF;
+  --on-selected: #3F33A6;
+  --selected-border: #CFC7FF;
+  --tab-bar: rgba(255, 255, 255, 0.94);
+  --scrim: rgba(12, 14, 18, 0.40);
+  --focus-ring: #5846D6;
+  --shadow-floating: 0 8px 20px rgba(0, 0, 0, 0.14);
+  --shadow-sheet: 0 -10px 30px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C0E12;
+  --surface: #171A21;
+  --surface-sunken: #20242D;
+  --sidebar: #101318;
+  --border: #252A34;
+  --text: #F2F4F7;
+  --text-muted: #8A93A3;
+  --primary: #FF7A45;
+  --on-primary: #0C0E12;
+  --fitness: #FF7A45;
+  --fitness-text: #FF7A45;
+  --fitness-tint: rgba(255, 122, 69, 0.16);
+  --edition-success: #38D98A;
+  --edition-success-text: #38D98A;
+  --edition-success-tint: rgba(56, 217, 138, 0.14);
+  --edition-accent: #9B8CFF;
+  --edition-accent-text: #9B8CFF;
+  --edition-accent-tint: rgba(155, 140, 255, 0.16);
+  --on-accent: #0C0E12;
+  --positive: #38D98A;
+  --on-positive: #0C0E12;
+  --negative: #FF6B5E;
+  --negative-text: #FF7B70;
+  --warning: #F5B83D;
+  --warning-tint: rgba(245, 184, 61, 0.14);
+  --negative-tint: rgba(255, 107, 94, 0.14);
+  --user-bubble: #F2F4F7;
+  --on-user-bubble: #0C0E12;
+  --hero-from: #1E2230;
+  --hero-to: #1E2230;
+  --floating: #F2F4F7;
+  --on-floating: #0C0E12;
+  --floating-border: #F2F4F7;
+  --selected: #F2F4F7;
+  --on-selected: #0C0E12;
+  --selected-border: #F2F4F7;
+  --tab-bar: rgba(18, 21, 27, 0.94);
+  --scrim: rgba(0, 0, 0, 0.60);
+  --focus-ring: #9B8CFF;
+  --shadow-floating: 0 8px 20px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -10px 30px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --bg: #0C0E12;
+    --surface: #171A21;
+    --surface-sunken: #20242D;
+    --sidebar: #101318;
+    --border: #252A34;
+    --text: #F2F4F7;
+    --text-muted: #8A93A3;
+    --primary: #FF7A45;
+    --on-primary: #0C0E12;
+    --fitness: #FF7A45;
+    --fitness-text: #FF7A45;
+    --fitness-tint: rgba(255, 122, 69, 0.16);
+    --edition-success: #38D98A;
+    --edition-success-text: #38D98A;
+    --edition-success-tint: rgba(56, 217, 138, 0.14);
+    --edition-accent: #9B8CFF;
+    --edition-accent-text: #9B8CFF;
+    --edition-accent-tint: rgba(155, 140, 255, 0.16);
+    --on-accent: #0C0E12;
+    --positive: #38D98A;
+    --on-positive: #0C0E12;
+    --negative: #FF6B5E;
+    --negative-text: #FF7B70;
+    --warning: #F5B83D;
+    --warning-tint: rgba(245, 184, 61, 0.14);
+    --negative-tint: rgba(255, 107, 94, 0.14);
+    --user-bubble: #F2F4F7;
+    --on-user-bubble: #0C0E12;
+    --hero-from: #1E2230;
+    --hero-to: #1E2230;
+    --floating: #F2F4F7;
+    --on-floating: #0C0E12;
+    --floating-border: #F2F4F7;
+    --selected: #F2F4F7;
+    --on-selected: #0C0E12;
+    --selected-border: #F2F4F7;
+    --tab-bar: rgba(18, 21, 27, 0.94);
+    --scrim: rgba(0, 0, 0, 0.60);
+    --focus-ring: #9B8CFF;
+    --shadow-floating: 0 8px 20px rgba(0, 0, 0, 0.45);
+    --shadow-sheet: 0 -10px 30px rgba(0, 0, 0, 0.55);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden], p:empty, fieldset:empty { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  color: var(--text);
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+input, select, textarea, button {
+  font: inherit;
+  color: inherit;
+}
+
+summary { cursor: pointer; }
+
+main.nk-root {
+  padding: 2px;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+:root[data-display-mode="fullscreen"] body {
+  background: var(--bg);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+:root[data-display-mode="fullscreen"] main.nk-root {
+  padding: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Initial shell form (retained for protocol anchor & connection error state) */
+#widget {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: var(--space-4);
+}
+.nk-shell-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.widget-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.nk-shell-body {
+  border: 0;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.widget-status {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Card & tappable inline surface */
+.nk-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  overflow: clip;
+  container-type: inline-size;
+  min-width: 0;
+}
+:root:not([data-display-mode="fullscreen"]) .nk-card,
+:root:not([data-display-mode="fullscreen"]) .nk-card .nk-pad {
+  overflow-y: visible;
+  max-height: none;
+}
+.nk-card[data-pillar="fitness"] { --nk-action: var(--fitness); }
+
+.nk-tappable-widget {
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+  position: relative;
+}
+.nk-tappable-widget:hover {
+  border-color: var(--text-muted);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+.nk-tappable-widget input,
+.nk-tappable-widget textarea { cursor: text; }
+.nk-tappable-widget select,
+.nk-tappable-widget button,
+.nk-tappable-widget summary,
+.nk-tappable-widget a,
+.nk-tappable-widget label { cursor: pointer; }
+
+:root[data-display-mode="fullscreen"] .nk-card.nk-card-fs {
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+:root[data-display-mode="fullscreen"] .nk-tappable-widget {
+  cursor: default;
+  box-shadow: none;
+}
+
+/* Card headers & sections */
+.nk-card-header {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.nk-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.nk-pad { padding: 14px; }
+.nk-pad-lg { padding: var(--space-5); }
+
+/* Layout helpers */
+.nk-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.nk-stack-sm { display: flex; flex-direction: column; gap: var(--space-2); }
+.nk-stack-xs { display: flex; flex-direction: column; gap: var(--space-1); }
+.nk-row { display: flex; align-items: center; gap: var(--space-2); }
+.nk-row-sm { display: flex; align-items: center; gap: var(--space-1); }
+.nk-between { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.nk-wrap { flex-wrap: wrap; }
+.nk-flex-1 { flex: 1 1 0%; min-width: 0; }
+.nk-shrink-0 { flex-shrink: 0; }
+.nk-min-0 { min-width: 0; }
+.nk-muted { color: var(--text-muted); }
+.nk-text-xs { font-size: 12px; line-height: 1.4; }
+.nk-text-sm { font-size: 13px; line-height: 1.45; }
+.nk-strong { font-weight: 700; }
+.nk-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nk-col-center { text-align: center; }
+.nk-tabular { font-variant-numeric: tabular-nums; }
+
+/* Buttons */
+.nk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 90ms ease, opacity var(--motion-fast) ease, border-color var(--motion-fast) ease;
+}
+.nk-btn:hover:not(:disabled) { border-color: var(--text-muted); }
+.nk-btn:active:not(:disabled) { transform: scale(0.98); }
+.nk-btn:disabled { opacity: 0.45; cursor: default; }
+.nk-btn-sm { min-height: 28px; padding: 3px 9px; font-size: 12px; border-radius: 8px; }
+.nk-btn-lg { min-height: var(--tap-min); padding: 8px 16px; font-size: 14px; }
+.nk-btn-icon { width: 32px; height: 32px; min-height: 32px; padding: 0; border-radius: 9px; }
+.nk-btn-full { width: 100%; }
+.nk-btn-primary {
+  background: var(--nk-action, var(--primary));
+  color: var(--on-primary);
+  border-color: transparent;
+  font-weight: 700;
+}
+.nk-btn-primary:hover:not(:disabled) { opacity: 0.92; border-color: transparent; }
+.nk-btn-accent {
+  background: var(--edition-accent-tint);
+  color: var(--edition-accent-text);
+  border-color: transparent;
+}
+.nk-btn-danger {
+  background: var(--negative-tint);
+  color: var(--negative-text);
+  border-color: transparent;
+}
+.nk-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+.nk-btn-ghost:hover:not(:disabled) {
+  background: var(--surface-sunken);
+  color: var(--text);
+  border-color: transparent;
+}
+
+/* Pills */
+.nk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nk-pill-draft { background: var(--warning-tint); color: var(--warning); }
+.nk-pill-saved { background: var(--edition-success-tint); color: var(--edition-success-text); }
+.nk-pill-fitness { background: var(--fitness-tint); color: var(--fitness-text); }
+.nk-pill-muted { background: var(--surface-sunken); color: var(--text-muted); }
+
+/* Inputs & Selects */
+.nk-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.nk-input-compact { min-height: 34px; padding: 4px 6px; text-align: center; }
+.nk-input-inline {
+  font-weight: 700;
+  min-height: 32px;
+  padding: 3px 7px;
+  background: transparent;
+  border-color: transparent;
+}
+.nk-input-inline:hover,
+.nk-input-inline:focus {
+  background: var(--surface-sunken);
+  border-color: var(--border);
+}
+.nk-select-sm {
+  width: auto;
+  min-height: 28px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Progress bar */
+.nk-progress-track { height: 3px; background: var(--surface-sunken); flex-shrink: 0; }
+.nk-progress-fill { height: 100%; background: var(--fitness); transition: width 220ms var(--motion-easing); }
+
+/* Exercise cards & drag/drop */
+.nk-ex-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 11px;
+  min-width: 0;
+  transition: border-color 140ms ease, opacity 140ms ease;
+}
+.nk-ex-card.dragging { opacity: 0.45; }
+.nk-ex-card.drag-over { border-color: var(--fitness); box-shadow: 0 0 0 2px var(--fitness-tint); }
+
+@keyframes nkPulseHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(131, 114, 242, 0.55); border-color: var(--edition-accent); }
+  100% { box-shadow: 0 0 0 8px rgba(131, 114, 242, 0); }
+}
+.nk-exercise-flash { animation: nkPulseHighlight 1.1s ease-out; }
+
+.nk-drag-handle {
+  cursor: grab;
+  color: var(--text-muted);
+  padding: 3px 5px;
+  border-radius: 6px;
+  user-select: none;
+  font-size: 14px;
+  line-height: 1;
+}
+.nk-drag-handle:hover { background: var(--surface-sunken); color: var(--text); }
+
+/* Set grids by exercise kind */
+.nk-set-grid-strength,
+.nk-set-grid-timed,
+.nk-set-grid-cardio {
+  display: grid;
+  grid-template-columns: 24px minmax(52px, 1fr) minmax(60px, 1fr) 34px 28px;
+  gap: 6px;
+  align-items: center;
+}
+.nk-set-grid-bodyweight {
+  display: grid;
+  grid-template-columns: 24px minmax(64px, 1fr) 34px 28px;
+  gap: 6px;
+  align-items: center;
+}
+.nk-set-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.nk-check-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-sunken);
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 13px;
+  transition: all var(--motion-fast) ease;
+}
+.nk-check-btn.done {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: var(--on-positive);
+}
+.nk-set-note-wrap { padding-left: 30px; }
+
+/* Banners, swap strip & rest timer bar */
+.nk-banner {
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+.nk-banner-warning {
+  background: var(--warning-tint);
+  border-color: var(--warning);
+}
+.nk-banner-danger {
+  background: var(--negative-tint);
+  border-color: var(--negative);
+  color: var(--negative-text);
+}
+.nk-swap-strip {
+  background: var(--edition-accent-tint);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 12px;
+}
+.nk-rest-bar {
+  background: var(--fitness-tint);
+  color: var(--fitness-text);
+  border-radius: 10px;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Template browser & saved workout */
+.nk-tpl-grid {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.nk-tpl-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  cursor: pointer;
+}
+.nk-tpl-item.active {
+  background: var(--fitness-tint);
+  border-color: var(--fitness);
+}
+.nk-saved-sets {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Fullscreen layout */
+.nk-fs-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+}
+.nk-fs-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding-top: calc(10px + var(--nk-safe-top, 0px));
+  padding-right: calc(12px + var(--nk-safe-right, 0px));
+  padding-bottom: 10px;
+  padding-left: calc(12px + var(--nk-safe-left, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-width: 0;
+}
+.nk-fs-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.nk-fs-body {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+}
+.nk-fs-main {
+  overflow-y: auto;
+  overflow-x: clip;
+  padding-top: var(--space-4);
+  padding-right: calc(var(--space-4) + var(--nk-safe-right, 0px));
+  padding-bottom: calc(var(--space-6) + var(--nk-safe-bottom, 0px));
+  padding-left: calc(var(--space-4) + var(--nk-safe-left, 0px));
+  min-height: 0;
+}
+.nk-fs-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  padding-right: calc(12px + var(--nk-safe-right, 0px));
+  padding-bottom: calc(12px + var(--nk-safe-bottom, 0px));
+  padding-left: calc(12px + var(--nk-safe-left, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+.nk-fs-content {
+  max-width: 600px;
+  margin-inline: auto;
+}
+.nk-fs-content-wide {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+/* Mobile touch devices (any width) */
+:root[data-platform="mobile"] .nk-input,
+:root[data-platform="mobile"] .nk-select-sm {
+  font-size: 16px;
+}
+:root[data-platform="mobile"] .nk-input { min-height: 40px; }
+:root[data-platform="mobile"] .nk-input-compact { min-height: 38px; padding: 6px 4px; }
+:root[data-platform="mobile"] .nk-input-inline { min-height: 38px; padding: 4px 7px; }
+:root[data-platform="mobile"] .nk-select-sm { min-height: 38px; padding: 4px 8px; }
+:root[data-platform="mobile"] .nk-check-btn { width: 36px; height: 36px; }
+:root[data-platform="mobile"] .nk-btn-icon { width: 36px; height: 36px; min-height: 36px; }
+:root[data-platform="mobile"] .nk-set-grid-strength,
+:root[data-platform="mobile"] .nk-set-grid-timed,
+:root[data-platform="mobile"] .nk-set-grid-cardio {
+  grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 38px 30px;
+  gap: 5px;
+}
+:root[data-platform="mobile"] .nk-set-grid-bodyweight {
+  grid-template-columns: 20px minmax(0, 1fr) 38px 30px;
+  gap: 5px;
+}
+:root[data-platform="mobile"] .nk-set-note-wrap { padding-left: 25px; }
+
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap {
+  align-items: center;
+  gap: 6px;
+}
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-flex-1 {
+  order: 1;
+  flex: 1 1 calc(100% - 46px);
+  min-width: calc(100% - 46px) !important;
+}
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap {
+  display: contents;
+}
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > select {
+  order: 3;
+  flex: 1 1 96px;
+  max-width: 140px;
+  min-width: 88px;
+}
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-accent {
+  order: 4;
+  min-height: 36px;
+  padding: 4px 10px;
+}
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:not(:last-child) {
+  order: 5;
+  width: 32px;
+}
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:nth-child(2) {
+  margin-left: auto;
+}
+:root[data-platform="mobile"] .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:last-child {
+  order: 2;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+@container (max-width: 480px) {
+  .nk-vitals-grid,
+  .nk-vitals-grid-3,
+  .nk-vitals-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nk-tpl-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 440px) {
+  .nk-card-header { padding: 11px 12px; gap: 6px; }
+  .nk-pad { padding: 12px; }
+  .nk-pad-lg { padding: 14px; }
+  .nk-ex-card { padding: 10px; }
+
+  .nk-fs-header {
+    padding-right: calc(10px + var(--nk-safe-right, 0px));
+    padding-left: calc(10px + var(--nk-safe-left, 0px));
+    gap: 6px;
+  }
+  .nk-fs-header .nk-row-sm.nk-shrink-0 { gap: 4px; }
+  .nk-fs-main {
+    padding-top: 12px;
+    padding-right: calc(10px + var(--nk-safe-right, 0px));
+    padding-left: calc(10px + var(--nk-safe-left, 0px));
+  }
+
+  .nk-input,
+  .nk-select-sm { font-size: 16px; }
+  .nk-input { min-height: 40px; }
+  .nk-input-compact { min-height: 38px; padding: 6px 4px; }
+  .nk-input-inline { min-height: 38px; padding: 4px 7px; }
+  .nk-select-sm { min-height: 38px; padding: 4px 8px; }
+  .nk-check-btn { width: 36px; height: 36px; }
+  .nk-btn-icon { width: 36px; height: 36px; min-height: 36px; }
+
+  .nk-vitals-grid,
+  .nk-vitals-grid-3,
+  .nk-vitals-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nk-tpl-grid { grid-template-columns: 1fr; }
+  .nk-macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nk-edit-macros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nk-micro-grid { grid-template-columns: 1fr; }
+
+  .nk-set-grid-strength,
+  .nk-set-grid-timed,
+  .nk-set-grid-cardio {
+    grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 38px 30px;
+    gap: 5px;
+  }
+  .nk-set-grid-bodyweight {
+    grid-template-columns: 20px minmax(0, 1fr) 38px 30px;
+    gap: 5px;
+  }
+  .nk-set-header { font-size: 11px; white-space: nowrap; }
+  .nk-set-note-wrap { padding-left: 25px; }
+
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap {
+    align-items: center;
+    gap: 6px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-flex-1 {
+    order: 1;
+    flex: 1 1 calc(100% - 46px);
+    min-width: calc(100% - 46px) !important;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap {
+    display: contents;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > select {
+    order: 3;
+    flex: 1 1 96px;
+    max-width: 140px;
+    min-width: 88px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-accent {
+    order: 4;
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:not(:last-child) {
+    order: 5;
+    width: 32px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:nth-child(2) {
+    margin-left: auto;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:last-child {
+    order: 2;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .nk-ex-card[data-saved-ex-id] > .nk-between.nk-wrap > .nk-input {
+    flex: 1 1 180px;
+    min-width: 150px;
+  }
+  .nk-ex-card[data-plan-item-idx] > .nk-row-sm.nk-flex-1 {
+    flex: 1 1 100%;
+    min-width: 0 !important;
+  }
+  .nk-ex-card[data-plan-item-idx] > .nk-row-sm:last-child {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .nk-ex-card[data-habit-row] .nk-row.nk-flex-1 {
+    min-width: 140px;
+  }
+  .nk-custom-dates > label {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+  .nk-custom-dates input {
+    width: 100% !important;
+  }
+}
+
+@container (max-width: 440px) {
+  .nk-card-header { padding: 11px 12px; gap: 6px; }
+  .nk-pad { padding: 12px; }
+  .nk-pad-lg { padding: 14px; }
+  .nk-ex-card { padding: 10px; }
+
+  .nk-macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nk-edit-macros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nk-micro-grid { grid-template-columns: 1fr; }
+
+  .nk-input,
+  .nk-select-sm { font-size: 16px; }
+  .nk-input { min-height: 40px; }
+  .nk-input-compact { min-height: 38px; padding: 6px 4px; }
+  .nk-input-inline { min-height: 38px; padding: 4px 7px; }
+  .nk-select-sm { min-height: 38px; padding: 4px 8px; }
+  .nk-check-btn { width: 36px; height: 36px; }
+  .nk-btn-icon { width: 36px; height: 36px; min-height: 36px; }
+
+  .nk-set-grid-strength,
+  .nk-set-grid-timed,
+  .nk-set-grid-cardio {
+    grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 38px 30px;
+    gap: 5px;
+  }
+  .nk-set-grid-bodyweight {
+    grid-template-columns: 20px minmax(0, 1fr) 38px 30px;
+    gap: 5px;
+  }
+  .nk-set-header { font-size: 11px; white-space: nowrap; }
+  .nk-set-note-wrap { padding-left: 25px; }
+
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap {
+    align-items: center;
+    gap: 6px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-flex-1 {
+    order: 1;
+    flex: 1 1 calc(100% - 46px);
+    min-width: calc(100% - 46px) !important;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap {
+    display: contents;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > select {
+    order: 3;
+    flex: 1 1 96px;
+    max-width: 140px;
+    min-width: 88px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-accent {
+    order: 4;
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:not(:last-child) {
+    order: 5;
+    width: 32px;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:nth-child(2) {
+    margin-left: auto;
+  }
+  .nk-ex-card[data-ex-id] > .nk-between.nk-wrap > .nk-row-sm.nk-wrap > .nk-btn-icon:last-child {
+    order: 2;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .nk-ex-card[data-saved-ex-id] > .nk-between.nk-wrap > .nk-input {
+    flex: 1 1 180px;
+    min-width: 150px;
+  }
+  .nk-ex-card[data-plan-item-idx] > .nk-row-sm.nk-flex-1 {
+    flex: 1 1 100%;
+    min-width: 0 !important;
+  }
+  .nk-ex-card[data-plan-item-idx] > .nk-row-sm:last-child {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .nk-ex-card[data-habit-row] .nk-row.nk-flex-1 {
+    min-width: 140px;
+  }
+  .nk-custom-dates > label {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+  .nk-custom-dates input {
+    width: 100% !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main id="app" class="nk-root">
+    <form id="widget">
+      <header class="nk-shell-header">
+        <h1>NoriKori</h1>
+        <p class="widget-subtitle"></p>
+      </header>
+      <fieldset id="body" class="nk-shell-body"></fieldset>
+      <footer hidden><button class="nk-btn nk-btn-primary nk-btn-full" type="button"></button></footer>
+      <p class="widget-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script type="module">
+    var wt=new Set(["svg","circle","path","rect","line","g"]),Nt=new Set(["checked","disabled","hidden","required","readOnly","multiple","open","selected"]);function t(s,e=null,...n){let i=wt.has(s)?document.createElementNS("http://www.w3.org/2000/svg",s):document.createElement(s),o=e!==null&&typeof e=="object"&&!Array.isArray(e)&&!("nodeType"in e),l=o?n:[e,...n],d=!1,k;if(o){for(let[u,f]of Object.entries(e))if(f!=null)if(u==="class"||u==="className")f&&i.setAttribute("class",String(f));else if(u==="style")typeof f=="string"?i.style.cssText=f:typeof f=="object"&&Object.assign(i.style,f);else if(u==="dataset"&&typeof f=="object")for(let[D,x]of Object.entries(f))x!=null&&(i.dataset[D]=String(x));else u.startsWith("on")&&typeof f=="function"?i.addEventListener(u.slice(2).toLowerCase(),f):Nt.has(u)?i[u]=!!f:u==="value"?(d=!0,k=f):u==="textContent"?i.textContent=String(f):u==="htmlFor"?i.setAttribute("for",String(f)):f===!0?i.setAttribute(u,""):f!==!1&&i.setAttribute(u,String(f))}for(let u of l.flat(1/0))u==null||typeof u=="boolean"||(typeof u=="object"&&"nodeType"in u?i.appendChild(u):i.appendChild(document.createTextNode(String(u))));return d&&(i.value=k),i}function Ue(s){let e=s??(typeof document<"u"?document:null);if(!e)return[];let n=new Set,i=[];if(e.nodeType===1&&(e.dataset?.scrollKey||e.getAttribute?.("data-scroll-key"))&&(n.add(e),i.push(e)),typeof e.querySelectorAll=="function")for(let o of e.querySelectorAll("[data-scroll-key]"))n.has(o)||(n.add(o),i.push(o));return i}function ne(s,e){let n=new Map;for(let u of Ue(s)){let f=u.dataset?.scrollKey??u.getAttribute?.("data-scroll-key");f&&n.set(f,{scrollTop:u.scrollTop??0,scrollLeft:u.scrollLeft??0})}let i=typeof window<"u",o=i?window.scrollY??window.pageYOffset??0:0,l=i?window.scrollX??window.pageXOffset??0:0,d=()=>{for(let u of Ue(s)){let f=u.dataset?.scrollKey??u.getAttribute?.("data-scroll-key"),D=f?n.get(f):null;D&&(u.scrollTop=D.scrollTop,"scrollLeft"in u&&(u.scrollLeft=D.scrollLeft))}if(i&&typeof window.scrollTo=="function"){let u=window.scrollY??window.pageYOffset??0,f=window.scrollX??window.pageXOffset??0;(u!==o||f!==l)&&window.scrollTo(l,o)}},k=!1;try{let u=e();return u&&typeof u.then=="function"?(k=!0,u.finally(d)):u}finally{k||d()}}function xt(s){let e=typeof document<"u"?document.body:null,n=typeof document<"u"?document.documentElement:null,i=s?.parentElement??s?.parentNode??null;for(;i&&i!==e&&i!==n;){let o=!!(i.dataset?.scrollKey||i.getAttribute?.("data-scroll-key")),l=typeof getComputedStyle=="function"?getComputedStyle(i)?.overflowY:"",d=l==="auto"||l==="scroll",u=typeof i.scrollHeight=="number"&&typeof i.clientHeight=="number"&&i.clientHeight>0?i.scrollHeight>i.clientHeight:o;if((o||d)&&u&&typeof i.getBoundingClientRect=="function")return i;i=i.parentElement??i.parentNode??null}return null}function be(s,e=72){if(!s||typeof s.getBoundingClientRect!="function")return;let n=s.getBoundingClientRect(),i=xt(s);if(i){let l=i.getBoundingClientRect(),d=n.bottom+e-l.bottom;d>0&&(typeof i.scrollBy=="function"?i.scrollBy({top:d,behavior:"smooth"}):i.scrollTop=(i.scrollTop??0)+d);return}let o=typeof window<"u"?window.innerHeight??(typeof document<"u"?document.documentElement?.clientHeight:0)??0:0;if(o>0){let l=n.bottom+e-o;l>0&&window?.scrollBy?.({top:l,behavior:"smooth"})}}function Ee({message:s,confirmLabel:e="Confirm delete",cancelLabel:n="Cancel",busyLabel:i="Deleting\u2026",busy:o=!1,dataset:l={},confirmDataset:d={},cancelDataset:k={},onConfirm:u,onCancel:f}){return t("div",{className:"nk-banner nk-between nk-wrap",dataset:{noFs:"",...l}},t("span",{className:"nk-text-xs nk-strong"},s),t("div",{className:"nk-row-sm nk-wrap"},t("button",{type:"button",className:"nk-btn nk-btn-danger nk-btn-sm",disabled:o,dataset:d,onClick:u},o?i:e),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",disabled:o,dataset:k,onClick:f},n)))}var _t="2026-01-26";function Ve(s){if(!s||typeof document>"u"||!document.documentElement)return;let e=document.documentElement;e.setAttribute?.("data-theme",s),e.style&&(e.style.colorScheme=s)}var St={toolinput:"ui/notifications/tool-input",toolinputpartial:"ui/notifications/tool-input-partial",toolresult:"ui/notifications/tool-result",toolcancelled:"ui/notifications/tool-cancelled",hostcontextchanged:"ui/notifications/host-context-changed"},Ct=Object.fromEntries(Object.entries(St).map(([s,e])=>[e,s]));function Et(s=typeof window<"u"?window.parent:null,e=s){let n=null,i={onmessage:null,onclose:null,onerror:null,async start(){typeof window>"u"||typeof window.addEventListener!="function"||(n=o=>{if(e&&o?.source&&o.source!==e)return;let l=o?.data;!l||typeof l!="object"||l.jsonrpc!=="2.0"||i.onmessage?.(l)},window.addEventListener("message",n))},async send(o){s&&typeof s.postMessage=="function"&&s.postMessage(o,"*")},async close(){n&&typeof window<"u"&&typeof window.removeEventListener=="function"&&window.removeEventListener("message",n),n=null,i.onclose?.()}};return i}var Le=class{constructor(e,n={},i={autoResize:!0}){this._appInfo=e||{name:"NoriKori",version:"2.0.0"},this._appCapabilities={...n||{}},this.options={autoResize:!0,...i||{}},this._hostCapabilities=void 0,this._hostInfo=void 0,this._hostContext=void 0,this._initializedSent=!1,this._transport=null,this._nextId=1,this._pending=new Map,this._eventSlots=new Map,this._registeredTools=Object.create(null),this._onteardown=void 0,this._stopResize=null}_ensureSlot(e){let n=this._eventSlots.get(e);return n||(n={onHandler:void 0,listeners:[]},this._eventSlots.set(e,n)),n}_dispatchEvent(e,n){let i=this._eventSlots.get(e);if(i){i.onHandler?.(n);for(let o of[...i.listeners])o(n)}}addEventListener(e,n){typeof n=="function"&&this._ensureSlot(e).listeners.push(n)}removeEventListener(e,n){let i=this._eventSlots.get(e);if(!i)return;let o=i.listeners.indexOf(n);o!==-1&&i.listeners.splice(o,1)}get ontoolinput(){return this._eventSlots.get("toolinput")?.onHandler}set ontoolinput(e){this._ensureSlot("toolinput").onHandler=e}get ontoolinputpartial(){return this._eventSlots.get("toolinputpartial")?.onHandler}set ontoolinputpartial(e){this._ensureSlot("toolinputpartial").onHandler=e}get ontoolresult(){return this._eventSlots.get("toolresult")?.onHandler}set ontoolresult(e){this._ensureSlot("toolresult").onHandler=e}get ontoolcancelled(){return this._eventSlots.get("toolcancelled")?.onHandler}set ontoolcancelled(e){this._ensureSlot("toolcancelled").onHandler=e}get onhostcontextchanged(){return this._eventSlots.get("hostcontextchanged")?.onHandler}set onhostcontextchanged(e){this._ensureSlot("hostcontextchanged").onHandler=e}get onteardown(){return this._onteardown}set onteardown(e){this._onteardown=e}getHostCapabilities(){return this._hostCapabilities}getHostVersion(){return this._hostInfo}getHostContext(){return this._hostContext}registerAppCapabilities(e={}){if(this._transport)throw new Error("Cannot register capabilities after transport is established");this._appCapabilities={...this._appCapabilities,...e,...e.experimental!==void 0?{experimental:{...this._appCapabilities.experimental,...e.experimental}}:{},...e.tools!==void 0?{tools:{...this._appCapabilities.tools,...e.tools}}:{}}}registerTool(e,n={},i){if(!e||typeof i!="function")throw new Error("registerTool requires a tool name and handler function");if(this._registeredTools[e])throw new Error(`Tool ${e} is already registered`);let o=()=>{this._initializedSent&&this._appCapabilities.tools?.listChanged&&this.sendToolListChanged()},l={title:n.title,description:n.description,inputSchema:n.inputSchema||{type:"object",properties:{}},annotations:n.annotations,_meta:n._meta,enabled:!0,handler:i,enable(){this.enabled=!0,o()},disable(){this.enabled=!1,o()},update(d){Object.assign(this,d),o()},remove:()=>{this._registeredTools[e]===l&&(delete this._registeredTools[e],o())}};return this._registeredTools[e]=l,!this._appCapabilities.tools&&!this._transport&&this.registerAppCapabilities({tools:{listChanged:!0}}),o(),l}async _sendRaw(e){if(!this._transport)throw new Error("MCP Apps transport is not connected.");await this._transport.send(e)}async notification(e){await this._sendRaw({jsonrpc:"2.0",method:e.method,...e.params!==void 0?{params:e.params}:{}})}request(e,n={}){let i=this._nextId++,o=Number.isFinite(n?.timeout)&&n.timeout>0?n.timeout:6e4;return new Promise((l,d)=>{let k=setTimeout(()=>{this._pending.delete(i),d(new Error(`MCP Apps request timed out (${e.method})`))},o);k.unref?.(),this._pending.set(i,{resolve:u=>{clearTimeout(k),l(u)},reject:u=>{clearTimeout(k),d(u)}}),this._sendRaw({jsonrpc:"2.0",id:i,method:e.method,...e.params!==void 0?{params:e.params}:{}}).catch(u=>{clearTimeout(k),this._pending.delete(i),d(u)})})}async _handleIncomingMessage(e){if(!(!e||typeof e!="object")){if(e.id!==void 0&&e.method===void 0){let n=this._pending.get(e.id);if(!n)return;if(this._pending.delete(e.id),e.error){let i=new Error(e.error?.message||"MCP Apps request failed");i.code=e.error?.code,i.data=e.error?.data,n.reject(i)}else n.resolve(e.result);return}if(e.id===void 0&&typeof e.method=="string"){let n=Ct[e.method];if(!n)return;let i=e.params??{};n==="hostcontextchanged"&&(this._hostContext={...this._hostContext||{},...i}),this._dispatchEvent(n,i);return}if(e.id!==void 0&&typeof e.method=="string"){let n=o=>this._sendRaw({jsonrpc:"2.0",id:e.id,result:o}).catch(()=>{}),i=(o,l)=>this._sendRaw({jsonrpc:"2.0",id:e.id,error:{code:o,message:l}}).catch(()=>{});try{if(e.method==="ping"){await n({});return}if(e.method==="ui/resource-teardown"){let o=this._onteardown?await this._onteardown(e.params??{}):{};await n(o??{});return}if(e.method==="tools/list"){let o=Object.entries(this._registeredTools).filter(([,l])=>l.enabled).map(([l,d])=>({name:l,...d.title?{title:d.title}:{},...d.description?{description:d.description}:{},inputSchema:d.inputSchema||{type:"object",properties:{}},...d.annotations?{annotations:d.annotations}:{},...d._meta?{_meta:d._meta}:{}}));await n({tools:o});return}if(e.method==="tools/call"){let o=e.params?.name,l=o?this._registeredTools[o]:null;if(!l||!l.enabled){await i(-32601,`Tool ${String(o||"")} not found`);return}let d=await l.handler(e.params?.arguments??{});await n(d??{content:[]});return}await i(-32601,`Method not found: ${e.method}`)}catch(o){await i(-32603,o?.message||"Internal error")}}}}async sendToolListChanged(e={}){await this.notification({method:"notifications/tools/list_changed",params:e})}async callServerTool(e,n){if(typeof e=="string")throw new Error(`callServerTool() expects an object ({ name, arguments }), received "${e}".`);return this.request({method:"tools/call",params:e},n)}async sendMessage(e,n){return this.request({method:"ui/message",params:e},n)}async updateModelContext(e,n){return this.request({method:"ui/update-model-context",params:e},n)}async openLink(e,n){return this.request({method:"ui/open-link",params:e},n)}async requestDisplayMode(e,n){return this.request({method:"ui/request-display-mode",params:e},n)}async sendSizeChanged(e){await this.notification({method:"ui/notifications/size-changed",params:e})}setupSizeChangedNotifications(){if(typeof document>"u"||typeof ResizeObserver>"u"||typeof requestAnimationFrame>"u")return()=>{};let e=!1,n=0,i=0,o=()=>{e||(e=!0,requestAnimationFrame(()=>{e=!1;let d=document.documentElement;if(!d)return;let k=d.style.height;d.style.height="max-content";let u=Math.ceil(d.getBoundingClientRect().height);d.style.height=k;let f=Math.ceil(typeof window<"u"?window.innerWidth:d.clientWidth);(f!==n||u!==i)&&(n=f,i=u,this.sendSizeChanged({width:f,height:u}).catch(()=>{}))}))};o();let l=new ResizeObserver(o);return document.documentElement&&l.observe(document.documentElement),document.body&&l.observe(document.body),()=>l.disconnect()}async connect(e=Et(),n){if(this._transport)throw new Error("App is already connected. Call close() before connecting again.");this._initializedSent=!1,this._transport=e,e.onmessage=i=>{this._handleIncomingMessage(i)};try{await e.start?.();let i=await this.request({method:"ui/initialize",params:{appCapabilities:this._appCapabilities,appInfo:this._appInfo,protocolVersion:_t}},n);if(!i||typeof i!="object")throw new Error("Invalid ui/initialize result");return this._hostCapabilities=i.hostCapabilities,this._hostInfo=i.hostInfo,this._hostContext=i.hostContext,await this.notification({method:"ui/notifications/initialized",params:{}}),this._initializedSent=!0,this.options.autoResize&&(this._stopResize=this.setupSizeChangedNotifications()),i}catch(i){throw await this.close(),i}}async close(){this._stopResize?.(),this._stopResize=null;let e=this._transport;this._transport=null,this._initializedSent=!1;for(let n of this._pending.values())n.reject(new Error("MCP Apps connection closed"));this._pending.clear(),e&&(e.onmessage=null,await e.close?.())}};var Xe="button, input, select, textarea, a, label, summary, .nk-drag-handle, [data-no-fs]",Ye=8,$t=new Set(["mobile","web","desktop"]);function $e(s,e,n){s&&(typeof s.setProperty=="function"?s.setProperty(e,n):s[e]=n)}function Tt(s,e){s&&(typeof s.removeProperty=="function"?s.removeProperty(e):delete s[e])}function De(s){if(s==null||s==="")return"0px";let e=Number(s);return!Number.isFinite(e)||e<=0?"0px":`${e}px`}function Pe(s){if(!s)return null;let e=s.touches?.[0]||s.changedTouches?.[0]||s;return typeof e.clientX=="number"&&typeof e.clientY=="number"&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)?{x:e.clientX,y:e.clientY}:null}var At=new Set(["BUTTON","INPUT","SELECT","TEXTAREA","A","LABEL","SUMMARY"]);function Lt(s){return s?typeof s.matches=="function"?s.matches(Xe):!!(At.has(String(s.tagName||"").toUpperCase())||s.classList?.contains?.("nk-drag-handle")||typeof s.className=="string"&&s.className.split(/\s+/).includes("nk-drag-handle")||s.hasAttribute?.("data-no-fs")||s.dataset?.noFs!==void 0):!1}function Dt(s){if(!s)return!1;let e=s.nodeType===3?s.parentElement??s.parentNode:s;if(!e)return!1;if(typeof e.closest=="function")return!e.closest(Xe);let n=e;for(;n;){if(Lt(n))return!1;n=n.parentElement??n.parentNode??null}return!0}function Ge(s){let e=s?.getHostContext?.()?.displayMode||"inline",n={},i=new Set,o=new Set,l=r=>{typeof document<"u"&&document.documentElement?.dataset&&(document.documentElement.dataset.displayMode=r)},d=r=>{r&&typeof document<"u"&&Ve(r)},k=r=>{let g=r||"inline";if(l(g),g!==e){let T=e;e=g;for(let N of[...i])N(g,T)}},u=(r=s?.getHostContext?.())=>{if(!r||(r.theme&&d(r.theme),r.displayMode&&k(r.displayMode),typeof document>"u"||!document.documentElement))return;let g=document.documentElement,T=g.style;if("safeAreaInsets"in r){let N=r.safeAreaInsets&&typeof r.safeAreaInsets=="object"?r.safeAreaInsets:{};$e(T,"--nk-safe-top",De(N.top)),$e(T,"--nk-safe-right",De(N.right)),$e(T,"--nk-safe-bottom",De(N.bottom)),$e(T,"--nk-safe-left",De(N.left))}if("containerDimensions"in r){let N=r.containerDimensions,V=N&&typeof N=="object"?N.maxHeight!==void 0&&N.maxHeight!==null?N.maxHeight:N.height:null,J=V==null||V===""?NaN:Number(V);Number.isFinite(J)&&J>0?$e(T,"--nk-host-max-height",`${Math.floor(J)}px`):Tt(T,"--nk-host-max-height")}if(g.dataset){let N=typeof r.platform=="string"?r.platform.toLowerCase():"";$t.has(N)?g.dataset.platform=N:r.deviceCapabilities?.touch===!0&&r.deviceCapabilities?.hover===!1&&(g.dataset.platform="mobile")}};if(l(e),u(s?.getHostContext?.()),s){let r=s.onhostcontextchanged;s.onhostcontextchanged=g=>{r?.(g),u(g)}}async function f(r){if(e===r)return e;let g=s?.getHostContext?.()?.availableDisplayModes;if(Array.isArray(g)&&!g.includes(r)||typeof s?.requestDisplayMode!="function")return e;try{let N=(await s.requestDisplayMode({mode:r}))?.mode||r;return k(N),N}catch{return e}}let D=()=>f("fullscreen"),x=()=>f("inline"),U=r=>{r?.key==="Escape"&&!r.defaultPrevented&&!r.isComposing&&e==="fullscreen"&&x()};typeof document<"u"&&typeof document.addEventListener=="function"&&document.addEventListener("keydown",U);let O=new Map,F=new Map,M=new Map,p=null,_=null,b=!1,w=new Set(["show_workout_template","save_workout_plan","update_workout_plan","delete_workout_plan","show_workout_session","start_workout_plan","sync_workout_draft","update_workout_draft_set","discard_workout_draft","save_workout_session","update_saved_workout","delete_workout","clear_workout_records"]),S=()=>{};function L(){b||(b=!0,n={},O.clear(),F.clear(),M.clear(),S())}function I(r){if(!r)return;let g=r.generation??r.draft?.generation??r.draft_conflict?.existing?.generation;if(Number.isInteger(g)&&g>=0){if(_!==null&&_!==g)throw L(),new Error("Workout records were cleared. Open a new workout card.");_=g}}function te(r,g){if(r){if(I(r),r.widget==="workout-plans"){for(let T of r.records??[])O.set(T.id,T.revision);r.active_draft?(p=r.active_draft.id,M.set(p,r.active_draft.revision)):p=null}r.draft_conflict?.existing&&te(r.draft_conflict.existing),r.draft&&te(r.draft),r.widget==="workout-session"&&r.record_id&&(r.finished_at?Number.isInteger(r.revision)&&F.set(r.record_id,r.revision):(p=r.record_id,M.set(p,r.revision))),["save_workout_plan","update_workout_plan"].includes(g)&&O.set(r.id,r.revision),["save_workout_session","update_saved_workout"].includes(g)&&(F.set(r.id,r.revision),g==="save_workout_session"&&(p=null))}}function R(r,g){let T=r.get(g);if(!Number.isInteger(T)||T<0)throw new Error("Reopen this record before editing.");return T}async function $(r,g={}){if(!s||typeof s.callServerTool!="function")throw new Error("NoriKori is not connected.");if(b)throw new Error("Workout records were cleared. Open a new workout card.");let T={...g};if(w.has(r)){if(_===null)throw new Error("Open a reviewed workout card before making changes.");T.expected_generation=_}["update_workout_plan","delete_workout_plan"].includes(r)&&(T.expected_revision=R(O,g.plan_id)),["update_saved_workout","delete_workout"].includes(r)&&(T.expected_revision=R(F,g.workout_id)),r==="discard_workout_draft"&&(T.expected_revision=R(M,g.draft_id)),r==="start_workout_plan"&&g.replace_existing&&(T.expected_draft_id=p,T.expected_draft_revision=R(M,p));let N=await s.callServerTool({name:r,arguments:T});if(N?.isError||!N?.structuredContent){let V=N?.content?.find?.(ie=>ie?.type==="text"&&ie.text)?.text;V?.includes("Workout records were cleared.")&&L();let J=new Error(V||"NoriKori could not confirm the request. Try again.");throw J.result=N,J}return te(N.structuredContent,r),N.structuredContent}function W(){return e}function K(r){return typeof r!="function"?()=>{}:(i.add(r),()=>i.delete(r))}function q(r){return typeof r!="function"?()=>{}:(o.add(r),()=>o.delete(r))}function y(r){for(let g of[...o])g(r)}function c(r,g,T){if(!s||typeof s.registerTool!="function")return()=>{};try{let N=s.registerTool(r,g,T);return()=>{try{N?.remove?.()}catch{}}}catch{return()=>{}}}async function h(r,g){if(!r&&!g||typeof s?.updateModelContext!="function")return null;let T={};r&&(T.content=[{type:"text",text:String(r)}]),g&&(T.structuredContent=g);try{return await s.updateModelContext(T)}catch{return null}}async function C(r){return!r||typeof s?.sendMessage!="function"?{isError:!0}:s.sendMessage({role:"user",content:[{type:"text",text:String(r)}]})}function H(){return n}function B(r){let g=H()??{};return n=(typeof r=="function"?r(g):r)??{},n}function G(r){if(!r||typeof r.addEventListener!="function")return()=>{};let g=null,T=!1,N=null,V=()=>{N!==null&&(clearTimeout(N),N=null)},J=()=>{V(),N=setTimeout(()=>{N=null,g=null,T=!1},350),N.unref?.()},ie=z=>{z?.button!=null&&z.button!==0||(V(),g=Pe(z),T=!1)},he=z=>{if(!g||T)return;let ke=Pe(z);ke&&Math.hypot(ke.x-g.x,ke.y-g.y)>Ye&&(T=!0)},fe=()=>{g&&(T=!0)},pe=()=>{(g||T)&&J()},Y=()=>{J()},Q=z=>{V();let ke=T,Ce=g;if(g=null,T=!1,ke)return;if(Ce){let _e=Pe(z);if(_e&&Math.hypot(_e.x-Ce.x,_e.y-Ce.y)>Ye)return}e==="fullscreen"||typeof window<"u"&&window.getSelection?.()?.toString?.()||Dt(z?.target)&&D()};r.addEventListener("pointerdown",ie,{passive:!0}),r.addEventListener("pointermove",he,{passive:!0}),r.addEventListener("pointerup",pe,{passive:!0}),r.addEventListener("pointercancel",Y,{passive:!0}),r.addEventListener("touchstart",ie,{passive:!0}),r.addEventListener("touchmove",he,{passive:!0}),r.addEventListener("touchend",pe,{passive:!0}),r.addEventListener("touchcancel",Y,{passive:!0}),r.addEventListener("scroll",fe,!0),r.addEventListener("click",Q);let de=typeof window<"u"&&typeof window.addEventListener=="function";return de&&window.addEventListener("scroll",fe,!0),()=>{V(),r.removeEventListener("pointerdown",ie),r.removeEventListener("pointermove",he),r.removeEventListener("pointerup",pe),r.removeEventListener("pointercancel",Y),r.removeEventListener("touchstart",ie),r.removeEventListener("touchmove",he),r.removeEventListener("touchend",pe),r.removeEventListener("touchcancel",Y),r.removeEventListener("scroll",fe,!0),r.removeEventListener("click",Q),de&&typeof window.removeEventListener=="function"&&window.removeEventListener("scroll",fe,!0)}}function ue(){typeof document<"u"&&typeof document.removeEventListener=="function"&&document.removeEventListener("keydown",U),i.clear(),o.clear()}return{call:$,observeResult:te,observeGeneration:I,onStaleGeneration:r=>{S=r},requestFullscreen:D,exitFullscreen:x,getDisplayMode:W,onDisplayModeChange:K,onToolResult:q,emitToolResult:y,registerTool:c,pushModelContext:h,sendMessage:C,getWidgetState:H,setWidgetState:B,bindTapToFullscreen:G,syncHostContext:u,destroy:ue}}function Mt(s,e,n){let i=!1,o=()=>{if(i)return;let d=n.getDisplayMode()==="fullscreen",k=t("section",{className:`nk-card ${d?"nk-card-fs":"nk-pad"}`},d?t("header",{className:"nk-fs-header"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Back to chat",onClick:()=>n.exitFullscreen()},"\u2039"),t("h2",{className:"nk-fs-title"},"NoriKori")):null,t("div",{className:d?"nk-fs-main":""},t("p",{className:"nk-muted",style:"margin:0;"},"Unsupported NoriKori widget payload.")));ne(s,()=>s.replaceChildren(k))},l=n.onDisplayModeChange(()=>o());return o(),()=>{i=!0,l()}}var xe=new WeakMap;function It(s){function e(n,i,o,l){let d=xe.get(n);typeof d=="function"&&(xe.delete(n),d());let k=typeof l=="function"?l:O=>e(n,O,o),u=i?.widget,f=s[u]||Mt,D=null;ne(n,()=>{D=f(n,i,o,k)});let x=!1,U=()=>{x||(x=!0,xe.get(n)===U&&xe.delete(n),typeof D=="function"&&D())};return xe.set(n,U),U}return e}function Rt(s){let e=xe.get(s);typeof e=="function"&&(xe.delete(s),e())}function Je(s,e){let n=s?.querySelector?.(".widget-status");n?n.textContent=e:s&&s.replaceChildren(t("section",{className:"nk-card nk-pad"},t("p",{className:"nk-muted"},e)))}function Qe(s,{capabilities:e={}}={}){if(typeof document>"u"||typeof window>"u")return null;let n=document.querySelector("main");if(!n)return null;let i=It(s),o=new Le({name:"NoriKori",version:"2.1.0"},{availableDisplayModes:["inline","fullscreen"],...e}),l=Ge(o);l.onStaleGeneration?.(()=>{Rt(n),n.replaceChildren(t("section",{className:"nk-card nk-pad"},t("p",{role:"status"},"Workout records were cleared. Open a new workout card.")))});let d=!1,k=u=>{l.observeResult?.(u),i(n,u,l,k)};return o.ontoolresult=u=>{if(d){if(!u?.isError&&u?.structuredContent){try{l.observeGeneration?.(u.structuredContent)}catch{return}l.emitToolResult?.(u.structuredContent)}return}if(d=!0,u?.isError){Je(n,"NoriKori could not load this widget.");return}k(u?.structuredContent??{})},o.connect().then(()=>{l.syncHostContext()}).catch(()=>{Je(n,"Unable to connect to NoriKori.")}),{app:o,host:l}}var Pt=new Set(["strength","timed","cardio","bodyweight"]);function Ze(s,e){return e&&typeof e=="object"&&!Array.isArray(e)?Object.fromEntries(Object.keys(e).sort().map(n=>[n,e[n]])):e}function le(s,e){return JSON.stringify(s,Ze)===JSON.stringify(e,Ze)}function we(s){if(s&&Pt.has(s.kind))return s.kind;let e=Array.isArray(s?.sets)?s.sets:[],n=e.length>0?e:s?[s]:[];return n.some(i=>i?.distance_meters!=null)?"cardio":n.some(i=>i?.duration_seconds!=null&&i?.reps==null)?"timed":"strength"}function Me(s,e,n){let i=e!==s,o=n!==s;return i&&o&&e!==n?{conflict:!0}:{conflict:!1,value:o?n:e}}var Ft=["reps","weight","duration_seconds","distance_meters","detail","done"];function Fe(s,e){if(e==="done")return!!s?.done;let n=s?.[e];return n===void 0?null:n}function Wt(s,e,n){let i={...e};for(let o of Ft){let l=Me(Fe(s,o),Fe(e,o),Fe(n,o));if(l.conflict)return{conflict:!0};o==="done"?i.done=!!l.value:l.value===null?i[o]=null:i[o]=l.value}return{conflict:!1,set:i}}function Bt(s=[],e=[],n=[]){let i=!le(e,s),o=!le(n,s);if(!i)return{conflict:!1,sets:n};if(!o)return{conflict:!1,sets:e};if(le(e,n))return{conflict:!1,sets:n};let l=s.length,d=e.length,k=n.length,u=d>l&&k===l,f=k>l&&d===l;if(!(d===l&&k===l)&&!u&&!f)return{conflict:!0};let D=[];for(let x=0;x<l;x+=1){let U=Wt(s[x],e[x],n[x]);if(U.conflict)return{conflict:!0};D.push(U.set)}return u?D.push(...e.slice(l)):f&&D.push(...n.slice(l)),{conflict:!1,sets:D}}function qt(s,e,n){let i=Me(s.name,e.name,n.name);if(i.conflict)return{conflict:!0};let o=s.kind??null,l=e.kind??null,d=n.kind??null,k=l!==o,u=d!==o;if(k&&u&&l!==d)return{conflict:!0};let f=Bt(s.sets||[],e.sets||[],n.sets||[]);if(f.conflict)return{conflict:!0};let D={...e,id:e.id,name:i.value,sets:f.sets};return u&&(n.kind===void 0?delete D.kind:D.kind=n.kind),{conflict:!1,exercise:D}}function et(s,e,n){if(!n)return{status:"conflict"};if(le(e,n))return{status:"accept",session:n};if(!s)return{status:"conflict"};if(le(e,s))return{status:"accept",session:n};let i=Me(s.title,e.title,n.title);if(i.conflict)return{status:"conflict"};let o=Me(s.description??null,e.description??null,n.description??null);if(o.conflict)return{status:"conflict"};let l=new Map((s.exercises||[]).map(p=>[p.id,p])),d=new Map((e.exercises||[]).map(p=>[p.id,p])),k=new Map((n.exercises||[]).map(p=>[p.id,p])),u=new Map,f=new Set;for(let[p,_]of l.entries()){let b=d.get(p),w=k.get(p);if(!w&&b){if(!le(b,_))return{status:"conflict"};continue}if(!b&&w){if(!le(w,_))return{status:"conflict"};continue}if(!b&&!w)continue;let S=qt(_,b,w);if(S.conflict)return{status:"conflict"};u.set(p,S.exercise),f.add(p)}for(let[p,_]of k.entries()){if(l.has(p))continue;let b=d.get(p);if(b&&!le(b,_))return{status:"conflict"}}let D=(s.exercises||[]).filter(p=>f.has(p.id)).map(p=>p.id),x=(e.exercises||[]).filter(p=>f.has(p.id)).map(p=>p.id),U=(n.exercises||[]).filter(p=>f.has(p.id)).map(p=>p.id),O=JSON.stringify(x)!==JSON.stringify(D),F=JSON.stringify(U)!==JSON.stringify(D);if(O&&F&&JSON.stringify(x)!==JSON.stringify(U))return{status:"conflict"};let M;if(F&&!O){M=[];for(let _ of n.exercises||[])u.has(_.id)?M.push(u.get(_.id)):l.has(_.id)||M.push(_);let p=-1;for(let _ of e.exercises||[]){let b=M.findIndex(w=>w.id===_.id);b>=0?p=b:!l.has(_.id)&&!k.has(_.id)&&M.splice(++p,0,_)}}else{M=[];for(let _ of e.exercises||[])u.has(_.id)?M.push(u.get(_.id)):l.has(_.id)||M.push(_);let p=-1;for(let _ of n.exercises||[]){let b=M.findIndex(w=>w.id===_.id);b>=0?p=b:l.has(_.id)||M.splice(++p,0,_)}}return M.length===0&&(s.exercises||[]).length>0?{status:"conflict"}:{status:"merged",session:{...e,title:i.value,description:o.value,exercises:M}}}var Ne={strength:{label:"Strength",cols:["Reps","Weight (kg)"]},timed:{label:"Timed",cols:["Time (s)","Weight (kg)"]},cardio:{label:"Cardio",cols:["Time (s)","Dist (m)"]},bodyweight:{label:"Bodyweight",cols:["Reps"]}},Kt=["reps","weight","duration_seconds","distance_meters"],Ot={strength:new Set(["reps","weight"]),timed:new Set(["duration_seconds","weight"]),cardio:new Set(["duration_seconds","distance_meters"]),bodyweight:new Set(["reps"])},tt={strength:[{field:"reps",placeholder:"\u2014",label:"reps",min:0,max:100,step:1},{field:"weight",placeholder:"\u2014",label:"weight kg",min:0,step:.5}],timed:[{field:"duration_seconds",placeholder:"sec",label:"seconds",min:0,step:1},{field:"weight",placeholder:"BW",label:"weight kg",min:0,step:.5}],cardio:[{field:"duration_seconds",placeholder:"sec",label:"seconds",min:0,step:1},{field:"distance_meters",placeholder:"m",label:"distance meters",min:0,step:1}],bodyweight:[{field:"reps",placeholder:"reps",label:"reps",min:0,max:100,step:1}]},it=new Set(Object.keys(Ne));function ce(){return typeof globalThis.crypto?.randomUUID=="function"?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,s=>{let e=Math.floor(Math.random()*16);return(s==="x"?e:e&3|8).toString(16)})}function ye(s,{integer:e=!1,max:n=null}={}){if(s===""||s===null||s===void 0)return null;let i=Number(s);if(!Number.isFinite(i)||i<0)return null;let o=e?Math.round(i):i;return n!==null&&o>n?n:o}function qe(s,e,n,{exId:i="",onFieldInput:o}){return(tt[s]||tt.strength).map(d=>t("input",{type:"number",min:d.min,max:d.max,step:d.step,className:"nk-input nk-input-compact",value:e[d.field]??"",placeholder:d.placeholder,"aria-label":`Set ${n+1} ${d.label}`,dataset:i?{setField:d.field,exId:i,setIdx:n}:{setField:d.field,setIdx:n},onInput:k=>{let u=k.target.value===""?null:Number(k.target.value);o(d.field,u)}}))}function Ke(s,e,n={}){return t("select",{className:"nk-input nk-select-sm",value:s,"aria-label":"Exercise type",...n,onChange:e},...Object.entries(Ne).map(([i,o])=>t("option",{value:i},o.label)))}function ot(s,e){let n=Ot[e];if(n)for(let i of Kt)n.has(i)||(s[i]=null)}function Ht(s,e){let n=s?.detail!=null?String(s.detail).trim():"",i={reps:ye(s?.reps,{integer:!0,max:100}),weight:ye(s?.weight),duration_seconds:ye(s?.duration_seconds),distance_meters:ye(s?.distance_meters),detail:n?n.slice(0,100):null,done:!!(s?.done??s?.completed??!1)};return ot(i,e),i}function ee(s){let e=s?.description!=null?String(s.description).trim():"";return{title:String(s?.title??"").trim().slice(0,120),description:e?e.slice(0,500):null,exercises:(Array.isArray(s?.exercises)?s.exercises:[]).map(n=>{let i=it.has(n?.kind)?n.kind:null;return{id:n?.id||ce(),name:String(n?.name??"").trim().slice(0,120),kind:i,sets:(Array.isArray(n?.sets)?n.sets:[]).map(o=>Ht(o,i))}})}}function We(s,e,n){if(!Array.isArray(s))return[];let i=s.findIndex(k=>k?.id===e);if(i<0)return[...s];let o=i;if(n==="top")o=0;else if(n==="bottom")o=s.length-1;else if(n==="up")o=Math.max(0,i-1);else if(n==="down")o=Math.min(s.length-1,i+1);else{let k=s.findIndex(u=>u?.id===n);if(k<0||k===i)return[...s];o=k}if(o===i)return[...s];let l=[...s],[d]=l.splice(i,1);return l.splice(o,0,d),l}function nt(s){let e=Number.isFinite(Number(s))?Math.max(0,Math.floor(Number(s))):0,n=Math.floor(e/60),i=String(e%60).padStart(2,"0");return`${n}:${i}`}function Be(s){return!s.title||s.exercises.length>20?!1:s.exercises.every(e=>e.name&&e.sets.length>=1&&e.sets.length<=20)}function me(s){return{title:s?.title??"",description:s?.description??null,exercises:(s?.exercises||[]).map(e=>({id:e.id||ce(),name:e.name??"",kind:it.has(e.kind)?e.kind:null,sets:(e.sets||[]).map(n=>({reps:n.reps??null,weight:n.weight??null,duration_seconds:n.duration_seconds??null,distance_meters:n.distance_meters??null,detail:n.detail??null,done:!!(n.done??n.completed??!1),_showNote:!!(n._showNote||n.detail)}))}))}}function Te(s,e){let n=0,i=0;for(let k of s?.exercises||[])for(let u of k.sets||[])n+=1,u.done&&(i+=1);let o=n?Math.round(i/n*100):0,l=e?Date.parse(e):NaN,d=Number.isFinite(l)?Math.max(1,Math.round((Date.now()-l)/6e4)):1;return{totalSets:n,doneSets:i,pct:o,elapsedMin:d}}function st(s,e={}){let n={reps:null,weight:null,duration_seconds:null,distance_meters:null,detail:null,done:!1,_showNote:!1};return s==="strength"?(n.reps=e.reps??8,n.weight=e.weight??null):s==="timed"?(n.duration_seconds=e.duration_seconds??40,n.weight=e.weight??null):s==="cardio"?(n.duration_seconds=e.duration_seconds??120,n.distance_meters=e.distance_meters??null):s==="bodyweight"&&(n.reps=e.reps??10),n}function Se(s,e,n,i){let o=!1,l=null,d=null,k=null,u=()=>{},f=()=>{},D=()=>{},x=()=>{},U=()=>{},O=()=>{},F=()=>{o=!0,clearTimeout(l),clearInterval(d),clearTimeout(k),u(),f(),D(),x(),U(),O()},M=a=>{typeof i=="function"?i(a):(F(),Se(s,a,n))};if(e?.draft_conflict){let{existing:a,requested_plan:E}=e.draft_conflict,m=!1,v="",j=()=>{if(o)return;f();let oe=n.getDisplayMode()==="fullscreen",re=a?.payload?.title||"Active workout",se=E?.name||"selected plan",A=t("div",{className:"nk-banner nk-banner-warning nk-stack-sm"},t("div",{className:"nk-strong"},`Unfinished workout in progress: "${re}"`),t("p",{className:"nk-text-xs",style:"margin:0;"},`Start "${se}" cleanly (discarding the unfinished draft) or resume your previous workout?`),v?t("p",{className:"nk-text-xs",style:"margin:0; color:var(--negative);"},v):null,t("div",{className:"nk-row nk-wrap",dataset:{noFs:""}},t("button",{type:"button",className:"nk-btn nk-btn-primary",disabled:m,onClick:async()=>{if(!m){m=!0,v="",j();try{let X=await n.call("start_workout_plan",{plan_id:E.id,replace_existing:!0});o||M(X)}catch(X){m=!1,v=X?.message||"Could not start plan. Try again.",j()}}}},m?"Starting\u2026":`Discard old & start "${se}"`),t("button",{type:"button",className:"nk-btn",disabled:m,onClick:()=>M(a)},`Resume "${re}"`))),Z=oe?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("h2",{className:"nk-fs-title nk-flex-1"},"Active Workout Conflict")),t("div",{className:"nk-fs-main",dataset:{scrollKey:"fs-main"}},t("div",{className:"nk-fs-content"},A))):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},t("div",{className:"nk-card-header"},t("span",{className:"nk-pill nk-pill-fitness"},"Active Workout")),t("div",{className:"nk-pad"},A));oe||(f=n.bindTapToFullscreen(Z)),ne(s,()=>s.replaceChildren(Z))};return u=n.onDisplayModeChange(()=>j()),j(),F}let p=e?.record_id,_=e?.started_at,b=e?.revision??0,w=me(e?.payload),S=me(e?.payload),L=n.getWidgetState?.();p&&L?.recordId===p&&L?.workout?.revision===b&&L?.workout?.session&&!le(ee(L.workout.session),ee(w))&&(S=me(L.workout.session));let I="synced",te=!1,R=null,$=!1,W="",K=null,q=null,y=!1,c=null,h=null,C=null,H=null,B=null,G=null,ue=0,r=!1,g=null,T=null,N=()=>{p&&n.setWidgetState?.({recordId:p,workout:{revision:b,session:ee(S)}})},V=()=>{let a=I==="syncing",E=I==="synced"?"nk-pill nk-pill-saved":"nk-pill nk-pill-draft";for(let m of s.querySelectorAll("[data-sync-pill]")){m.className=E;let v=m.dataset.syncPill;a?m.textContent="Syncing\u2026":I==="invalid"?m.textContent=v==="compact"?"Name req.":"Add exercise name to sync":I==="error"?m.textContent=v==="compact"?"Offline":"Sync paused \xB7 edits kept":I==="conflict"?m.textContent="Conflict":m.textContent=v==="compact"?`rev ${b}`:`Synced \xB7 rev ${b}`}},J=()=>{let{totalSets:a,doneSets:E,pct:m,elapsedMin:v}=Te(S,_);for(let j of s.querySelectorAll(".nk-progress-fill"))j.style.width=`${m}%`;for(let j of s.querySelectorAll("[data-progress-summary]"))j.textContent=j.dataset.progressSummary==="compact"?`${E}/${a} sets \xB7 ${v}m`:`${E} of ${a} sets (${m}%) \xB7 ${S.exercises.length} exercises \xB7 ${v} min`;for(let j of s.querySelectorAll("[data-finish-label]"))j.textContent=j.dataset.finishLabel==="compact"?"Finish":`Finish workout (${E}/${a})`},ie=()=>{for(let a of s.querySelectorAll("[data-rest-timer-text]"))a.textContent=`Rest ${nt(C)}`},he=()=>{C=null,clearInterval(d),d=null;for(let a of s.querySelectorAll(".nk-rest-bar"))typeof a.remove=="function"?a.remove():a.parentNode?.removeChild?.(a)},fe=()=>{clearTimeout(l),clearInterval(d),l=null,d=null},pe=(a,E)=>{if(!p||!a?.id)return;let m=`${p}:${a.id}:${E}`;if(G===m)return;G=m;let v=a.sets?.[E];n.pushModelContext?.(`Active workout target: exercise "${a.name||"Untitled"}" (exercise_id=${a.id}), set #${E+1} (set_index=${E}, draft_id=${p}, revision=${b}).`,{draft_id:p,revision:b,exercise_id:a.id,exercise_name:a.name||null,set_index:E,set:v?{reps:v.reps??null,weight:v.weight??null,duration_seconds:v.duration_seconds??null,distance_meters:v.distance_meters??null,done:!!v.done}:null})},Y=(a=90)=>{clearInterval(d),C=a,d=setInterval(()=>{if(o||C==null){clearInterval(d),d=null;return}if(C-=1,C<=0){he();return}ie()},1e3)},Q=a=>{if(!a)return;if(a.finished_at){fe(),W="",c=null,M(a);return}if(typeof a.revision=="number"&&a.revision<=b)return;let E=ee(S),m=ee(a.payload),v=et(ee(w),E,m);v.status==="accept"?(w=me(a.payload),S=me(a.payload),b=a.revision,c=null,W="",I="synced",N(),P()):v.status==="merged"?(w=me(a.payload),S=me(v.session),b=a.revision,c=null,W="",N(),P(),z()):(c=a,I="conflict",P())};async function de(){if(o||K||c||!p)return;if(R)return z(),R;let a=ee(S);if(!Be(a)){I="invalid",V();return}clearTimeout(l),l=null,te=!0,I="syncing",V();let E=(async()=>{try{let m=await n.call("sync_workout_draft",{draft_id:p,revision:b,session:a});if(o||K)return;if(m.conflict)Q(m.draft);else{if(typeof m.draft?.revision=="number"&&m.draft.revision<b)return;w=me(m.draft.payload),b=m.draft.revision,I="synced",W?(W="",N(),P()):(N(),V())}}catch{!o&&!K&&(I="error",V())}finally{te=!1,R===E&&(R=null),!o&&!K&&!c&&!le(ee(S),a)&&z()}})();R=E,await E}function z(){o||K||c||(clearTimeout(l),I="syncing",V(),l=setTimeout(()=>{de()},650))}async function ke({force:a=!1}={}){if(o||K||!p||r||te||c)return null;let E=Date.now();if(!a&&E-ue<1500||!a&&typeof document<"u"&&document.activeElement&&typeof s.contains=="function"&&s.contains(document.activeElement)&&document.activeElement.matches?.("input, textarea, select"))return null;ue=E,r=!0;try{let m=await n.call("get_workout_draft",{draft_id:p});return o||K?null:(m&&(m.finished_at||typeof m.revision=="number"&&m.revision>b)&&Q(m),m)}catch{return null}finally{r=!1}}let Ce=()=>{if(!p)return;D=n.onToolResult?.(v=>{if(o||K)return;let j=v?.draft??v;j?.widget==="workout-session"&&(!j.record_id||j.record_id===p)&&Q(j)})||(()=>{}),x=n.registerTool?.("refresh_workout_card",{title:"Refresh open workout card",description:"Refresh the currently open NoriKori workout card in place after a chat edit without opening a new card.",inputSchema:{type:"object",properties:{draft_id:{type:"string"},exercise_id:{type:"string"},set_index:{type:"integer",minimum:0}}}},async(v={})=>v.draft_id&&v.draft_id!==p?{content:[{type:"text",text:"Open card is showing a different workout draft."}],isError:!0}:(await ke({force:!0}),v.exercise_id&&typeof v.set_index=="number"&&(B=`${v.exercise_id}:${v.set_index}`,P()),{content:[{type:"text",text:`Workout card refreshed to rev ${b}.`}],structuredContent:{draft_id:p,revision:b,refreshed:!0}}))||(()=>{}),U=n.registerTool?.("highlight_workout_set",{title:"Highlight workout set",description:"Highlight a specific exercise set row inside the open workout card.",inputSchema:{type:"object",properties:{exercise_id:{type:"string"},set_index:{type:"integer",minimum:0}},required:["exercise_id","set_index"]}},async(v={})=>(B=`${v.exercise_id}:${v.set_index}`,H=v.exercise_id,P(),{content:[{type:"text",text:`Highlighted set #${Number(v.set_index)+1}.`}],structuredContent:{exercise_id:v.exercise_id,set_index:v.set_index,highlighted:!0}}))||(()=>{});let a=()=>{typeof document<"u"&&document.hidden||ke({force:!1})},E=typeof document<"u"&&typeof document.addEventListener=="function",m=typeof window<"u"&&typeof window.addEventListener=="function";E&&document.addEventListener("visibilitychange",a),m&&window.addEventListener("focus",a),O=()=>{E&&typeof document.removeEventListener=="function"&&document.removeEventListener("visibilitychange",a),m&&typeof window.removeEventListener=="function"&&window.removeEventListener("focus",a)}};async function je(){for(clearTimeout(l),l=null;R;)await R;clearTimeout(l),l=null;let a=ee(S);!o&&!K&&p&&!c&&Be(a)&&!le(a,ee(w))&&(await de(),clearTimeout(l),l=null)}async function _e(){if($||K)return;if(c){W="Resolve the draft changes above before finishing.",P();return}let a=ee(S);if(a.exercises.length===0){W="Add at least one exercise before finishing the workout.",P();return}if(!Be(a)){W="Fill in the workout title and every exercise name before finishing.",P(),s.querySelector("[data-ex-name]:placeholder-shown, input[required]:invalid")?.focus?.({preventScroll:!0});return}if(te){W="Syncing latest edits \u2014 try Finish again in a moment.",P();return}clearTimeout(l),$=!0,W="",P();try{let E=await n.call("save_workout_session",{record_id:p,revision:b,ended_at:new Date().toISOString(),session:a});if(o)return;if(E.conflict){$=!1,Q(E.draft);return}fe();let m=E.payload??a,v=E.id||p,j=E.finished_at||new Date().toISOString(),{totalSets:oe,doneSets:re}=Te(m,_);if(q={id:v,payload:m,finished_at:j},K="finished",n.setWidgetState?.({recordId:v,saved:q}),n.pushModelContext?.(`User finished and saved workout "${m.title}" (${re}/${oe} sets).`),typeof i=="function"){M({widget:"workout-session",record_id:v,finished_at:j,payload:m});return}P()}catch(E){$=!1,W=E?.message||"Save unconfirmed. You can retry Finish.",P()}}async function kt(){if($||($=!0,y=!1,await je(),o))return;fe(),$=!1,K="paused";let{totalSets:a,doneSets:E}=Te(S,_);N(),n.pushModelContext?.(`User paused workout "${S.title}" (${E}/${a} sets completed, draft ${p}, rev ${b}).`),P()}async function ze(){if(!$){$=!0,W="",P();try{if(await n.call("discard_workout_draft",{draft_id:p}),o)return;fe(),y=!1,K="discarded",n.setWidgetState?.({}),n.pushModelContext?.(`User discarded workout draft "${S.title}" (${p}).`),P()}catch(a){$=!1,W=a?.message||"Could not discard workout draft. Try again.",P()}}}function ht(a){let E=null;return t("form",{className:"nk-swap-strip",onSubmit:m=>{m.preventDefault();let v=E?.value?.trim();v&&(a.name=v.slice(0,120),h=null,N(),z(),P())}},t("span",{style:"color:var(--edition-accent-text); font-weight:600;"},`Replace "${a.name||"exercise"}" (keeps sets):`),t("div",{className:"nk-row nk-flex-1",style:"min-width:180px;"},E=t("input",{type:"text",className:"nk-input nk-flex-1",style:"min-height:30px; font-size:12px; background:var(--surface);",placeholder:"New exercise name\u2026",maxLength:120,"aria-label":"Replacement exercise name"}),t("button",{type:"submit",className:"nk-btn nk-btn-primary nk-btn-sm"},"Apply"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",onClick:()=>{h=null,P()}},"Cancel")))}function gt(a,E,m,v){let j=`nk-set-grid-${E}`,oe=qe(E,m,v,{exId:a.id,onFieldInput:(X,ae)=>{m[X]=ae,pe(a,v),N(),z()}}),re=t("button",{type:"button",className:`nk-check-btn${m.done?" done":""}`,"aria-pressed":m.done?"true":"false","aria-label":`Mark set ${v+1} complete`,onClick:X=>{if(m.done=!m.done,X.currentTarget.classList.toggle("done",m.done),X.currentTarget.setAttribute("aria-pressed",m.done?"true":"false"),pe(a,v),N(),z(),m.done){let ae=C!=null;if(Y(90),!ae){P();return}ie()}J()}},"\u2713"),se=!!(m.detail||m._showNote),A=`${a.id}:${v}`;return t("div",{className:`nk-stack-xs${B===A?" nk-exercise-flash":""}`,dataset:{setRow:A},onFocusin:()=>pe(a,v),onClick:()=>pe(a,v)},t("div",{className:j},t("span",{className:"nk-text-xs nk-strong nk-muted nk-col-center nk-tabular"},String(v+1)),...oe,t("div",{className:"nk-row nk-col-center",style:"justify-content:center;"},re),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon",style:"width:28px; height:28px; min-height:28px;","aria-label":`Remove set ${v+1}`,disabled:a.sets.length<=1,onClick:()=>{a.sets.length<=1||(a.sets.splice(v,1),N(),z(),P())}},"\xD7")),se?t("div",{className:"nk-set-note-wrap"},t("input",{type:"text",maxLength:100,className:"nk-input",style:"min-height:28px; font-size:12px; padding:2px 8px;",placeholder:"Set note (e.g. RPE 8)\u2026",value:m.detail||"","aria-label":`Set ${v+1} note`,dataset:{setNote:`${a.id}:${v}`},onInput:X=>{m.detail=X.target.value,N(),z()}})):null)}function bt(a,E){let m=we(a),v=Ne[m]||Ne.strength,j=`nk-set-grid-${m}`,oe=H===a.id?" nk-exercise-flash":"",re=(A,Z,X,ae)=>t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon",title:X,"aria-label":`${X} (${a.name||"exercise"})`,disabled:ae,onClick:()=>{S.exercises=We(S.exercises,a.id,A),N(),z(),P()}},Z),se=t("section",{className:`nk-ex-card nk-stack-sm${oe}`,draggable:!0,dataset:{exId:a.id},onPointerdown:A=>{T=A.target},onDragstart:A=>{if(T?.closest?.("input, select, textarea, button")){A.preventDefault();return}g=a.id,se.classList.add("dragging"),A.dataTransfer&&(A.dataTransfer.effectAllowed="move",A.dataTransfer.setData("text/plain",a.id))},onDragend:()=>{g=null,se.classList.remove("dragging");for(let A of s.querySelectorAll(".drag-over"))A.classList.remove("drag-over")},onDragover:A=>{A.preventDefault(),g&&g!==a.id&&se.classList.add("drag-over")},onDragleave:()=>se.classList.remove("drag-over"),onDrop:A=>{A.preventDefault(),se.classList.remove("drag-over"),!(!g||g===a.id)&&(S.exercises=We(S.exercises,g,a.id),g=null,N(),z(),P())}},t("div",{className:"nk-between nk-wrap"},t("div",{className:"nk-row-sm nk-flex-1",style:"min-width:140px;"},t("span",{className:"nk-drag-handle",title:"Drag to reorder","aria-label":"Drag to reorder",onPointerdown:A=>{if(A?.pointerType&&A.pointerType!=="touch"&&A.pointerType!=="pen"||(typeof A.clientY=="number"?A.clientY:null)==null)return;let X=null,ae=ve=>{if(typeof document>"u"||typeof document.elementFromPoint!="function")return;let Re=document.elementFromPoint(ve.clientX,ve.clientY)?.closest?.("[data-ex-id]")?.dataset?.exId;Re&&Re!==a.id&&(X=Re)},ge=()=>{typeof window<"u"&&typeof window.removeEventListener=="function"&&(window.removeEventListener("pointermove",ae),window.removeEventListener("pointerup",ge),window.removeEventListener("pointercancel",ge)),X&&(S.exercises=We(S.exercises,a.id,X),N(),z(),P())};typeof window<"u"&&typeof window.addEventListener=="function"&&(window.addEventListener("pointermove",ae,{passive:!0}),window.addEventListener("pointerup",ge,{passive:!0}),window.addEventListener("pointercancel",ge,{passive:!0}))}},"\u283F"),t("input",{type:"text",className:"nk-input nk-input-inline nk-flex-1",value:a.name,placeholder:"Exercise name\u2026",required:!0,maxLength:120,"aria-label":"Exercise name",dataset:{exName:a.id},onInput:A=>{a.name=A.target.value,N(),z()}})),t("div",{className:"nk-row-sm nk-wrap"},Ke(m,A=>{let Z=A.target.value;a.kind=Z;for(let X of a.sets)ot(X,Z);N(),z(),P()},{dataset:{exType:a.id}}),re("top","\u2912","Move to top",E===0),re("up","\u2191","Move up",E===0),re("down","\u2193","Move down",E===S.exercises.length-1),t("button",{type:"button",className:"nk-btn nk-btn-accent nk-btn-sm",onClick:()=>{h=h===a.id?null:a.id,P(),h===a.id&&s.querySelector(`[data-ex-id="${a.id}"] .nk-swap-strip input`)?.focus?.({preventScroll:!0})}},"Swap"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon",title:"Remove exercise","aria-label":`Remove ${a.name||"exercise"}`,onClick:()=>{S.exercises=S.exercises.filter(A=>A.id!==a.id),N(),z(),P()}},"\xD7"))),h===a.id?ht(a):null,t("div",{className:`${j} nk-set-header`},t("span",{className:"nk-col-center"},"Set"),...v.cols.map(A=>t("span",{className:"nk-col-center"},A)),t("span",{className:"nk-col-center"},"Done"),t("span",null)),t("div",{className:"nk-stack-xs"},...a.sets.map((A,Z)=>gt(a,m,A,Z))),t("div",{className:"nk-between"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",disabled:a.sets.length>=20,onClick:()=>{if(a.sets.length>=20)return;let A=a.sets[a.sets.length-1]||{};a.sets.push(st(m,A));let Z=a.sets.length-1;N(),z(),P(),be(s.querySelector(`[data-set-row="${a.id}:${Z}"]`),48)}},"+ Add set"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",onClick:()=>{let A=a.sets[a.sets.length-1];A&&(A._showNote=!A._showNote,P(),A._showNote&&s.querySelector(`[data-set-note="${a.id}:${a.sets.length-1}"]`)?.focus?.({preventScroll:!0}))}},"+ Note")));return se}function yt(a){let E=[];return c&&E.push(t("div",{className:"nk-banner nk-banner-warning nk-stack-sm"},t("div",{className:"nk-text-xs"},t("strong",{style:"display:block;"},"Draft updated elsewhere"),t("span",{className:"nk-muted"},"Another update changed overlapping parts of this workout. Load the latest draft or keep your edits?")),t("div",{className:"nk-row nk-wrap"},t("button",{type:"button",className:"nk-btn nk-btn-sm",onClick:()=>{let m=c;c=null,W="",w=me(m.payload),S=me(m.payload),b=m.revision,I="synced",N(),P()}},"Load latest draft"),t("button",{type:"button",className:"nk-btn nk-btn-primary nk-btn-sm",onClick:()=>{let m=c;c=null,W="",w=me(m.payload),b=m.revision,P(),z()}},"Keep my edits")))),y&&E.push(t("div",{className:"nk-banner nk-between nk-wrap"},t("div",{className:"nk-text-xs"},t("strong",{style:"display:block;"},"Close without finishing?"),t("span",{className:"nk-muted"},`Keep ${a} logged sets as a draft, or discard completely.`)),t("div",{className:"nk-row nk-wrap"},t("button",{type:"button",className:"nk-btn nk-btn-sm",disabled:$,onClick:()=>{kt()}},"Keep draft"),t("button",{type:"button",className:"nk-btn nk-btn-danger nk-btn-sm",disabled:$,onClick:()=>{ze()}},$?"Discarding\u2026":"Discard workout"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",disabled:$,onClick:()=>{y=!1,P()}},"Cancel")))),C!=null&&E.push(t("div",{className:"nk-rest-bar"},t("span",{dataset:{restTimerText:""}},`Rest ${nt(C)}`),t("div",{className:"nk-row-sm"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",onClick:()=>{C!=null&&(C+=30,ie())}},"+30s"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",onClick:()=>he()},"Skip")))),W&&E.push(t("div",{className:"nk-banner nk-banner-danger nk-text-xs",role:"status"},W)),E}function vt(a){let{totalSets:E,doneSets:m}=Te(S,_),v;if(K==="discarded")v=t("div",{className:"nk-pad-lg nk-stack-sm"},t("div",null,t("span",{className:"nk-pill nk-pill-muted"},"Draft discarded")),t("p",{className:"nk-strong",style:"margin:0; font-size:16px;"},"Workout closed without saving"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},"Removed cleanly so it will not interfere with future sessions."));else if(K==="paused")v=t("div",{className:"nk-pad-lg nk-stack-sm"},t("div",null,t("span",{className:"nk-pill nk-pill-draft"},`Paused \xB7 ${m}/${E} sets`)),t("p",{className:"nk-strong",style:"margin:0; font-size:16px;"},S.title||"Active Workout"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},`Synced (rev ${b}). Resume anytime or discard.`),W?t("p",{className:"nk-text-xs",style:"margin:0; color:var(--negative);"},W):null,t("div",{className:"nk-row nk-wrap"},t("button",{type:"button",className:"nk-btn nk-btn-primary",onClick:()=>{K=null,W="",startPolling(),P()}},"Resume workout"),t("button",{type:"button",className:"nk-btn nk-btn-danger",disabled:$,onClick:()=>{ze()}},$?"Discarding\u2026":"Discard")));else{let oe=q?.payload||S;v=t("div",{className:"nk-pad-lg nk-stack-sm"},t("div",null,t("span",{className:"nk-pill nk-pill-saved"},"\u2713 Saved to NoriKori")),t("h3",{className:"nk-card-title"},oe.title||"Workout Saved"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},`${m} of ${E} sets completed`))}let j=a?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("h2",{className:"nk-fs-title nk-flex-1"},S.title||"Workout")),t("div",{className:"nk-fs-main",dataset:{scrollKey:"fs-main"}},t("div",{className:"nk-fs-content"},v))):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},v);return a||(f=n.bindTapToFullscreen(j)),j}function P(){if(o)return;f();let a=n.getDisplayMode()==="fullscreen";if(K){ne(s,()=>s.replaceChildren(vt(a)));return}let{totalSets:E,doneSets:m,pct:v,elapsedMin:j}=Te(S,_),oe=S.exercises.map((ge,ve)=>bt(ge,ve)),re=yt(m),se=t("button",{type:"button",className:"nk-btn",disabled:S.exercises.length>=20,onClick:()=>{if(S.exercises.length>=20)return;let ge=ce();S.exercises.push({id:ge,name:"",kind:"strength",sets:[st("strength")]}),N(),z(),P();let ve=s.querySelector(`[data-ex-name="${ge}"]`);ve?.focus?.({preventScroll:!0}),be(ve?.closest?.(".nk-ex-card")??ve,72)}},"+ Add exercise"),A=I==="syncing"?"Syncing\u2026":I==="invalid"?a?"Name req.":"Add exercise name to sync":I==="error"?a?"Offline":"Sync paused \xB7 edits kept":I==="conflict"?"Conflict":a?`rev ${b}`:`Synced \xB7 rev ${b}`,Z=I==="synced"?"nk-pill nk-pill-saved":"nk-pill nk-pill-draft",X=oe.length?oe:[t("div",{className:"nk-sunken-box nk-stack-xs",style:"text-align:center; padding:18px 14px;"},t("div",{className:"nk-strong nk-text-sm"},"Open workout ready"),t("div",{className:"nk-text-xs nk-muted"},"Tap + Add exercise below to start."))],ae;a?ae=t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("div",{className:"nk-row nk-flex-1 nk-min-0"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",title:"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("div",{className:"nk-min-0 nk-flex-1"},t("div",{className:"nk-row-sm"},t("h2",{className:"nk-fs-title nk-truncate"},S.title||"Active Workout"),t("span",{className:Z,style:"font-size:11px; cursor:pointer;",title:"Tap to sync latest edits",dataset:{syncPill:"compact",noFs:""},onClick:()=>{ke({force:!0})}},A)),t("div",{className:"nk-text-xs nk-muted",dataset:{progressSummary:"compact"}},`${m}/${E} sets \xB7 ${j}m`))),t("div",{className:"nk-row-sm nk-shrink-0"},t("button",{type:"button",className:"nk-btn nk-btn-primary nk-btn-sm",disabled:$,dataset:{finishLabel:"compact"},onClick:()=>{_e()}},$?"Saving\u2026":"Finish"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon",title:"Close without saving","aria-label":"Close without saving",onClick:()=>{y=!y,P()}},"\xD7"))),t("div",{className:"nk-progress-track"},t("div",{className:"nk-progress-fill",style:`width:${v}%`})),t("div",{className:"nk-fs-body"},t("div",{className:"nk-fs-main",dataset:{scrollKey:"fs-main"}},t("div",{className:"nk-fs-content nk-stack"},...re,t("div",{className:"nk-stack-sm"},...X),se)))):(ae=t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},t("div",{className:"nk-card-header"},t("div",{className:"nk-min-0 nk-stack-xs nk-flex-1"},t("div",{className:"nk-row-sm nk-wrap"},t("span",{className:"nk-pill nk-pill-fitness"},"Active Workout"),t("span",{className:Z,style:"cursor:pointer;",title:"Tap to sync latest edits",dataset:{syncPill:"full",noFs:""},onClick:()=>{ke({force:!0})}},A)),t("h3",{className:"nk-card-title"},S.title||"Active Workout"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;",dataset:{progressSummary:"full"}},`${m} of ${E} sets (${v}%) \xB7 ${S.exercises.length} exercises \xB7 ${j} min`)),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon nk-shrink-0",title:"Close without saving","aria-label":"Close without saving",onClick:()=>{y=!y,P()}},"\xD7")),t("div",{className:"nk-progress-track"},t("div",{className:"nk-progress-fill",style:`width:${v}%`})),t("div",{className:"nk-pad nk-stack"},...re,t("div",{className:"nk-stack-sm"},...X),t("div",{className:"nk-row nk-wrap"},se,t("button",{type:"button",className:"nk-btn nk-btn-primary nk-flex-1",disabled:$,dataset:{finishLabel:"full"},onClick:()=>{_e()}},$?"Saving\u2026":`Finish workout (${m}/${E})`)))),f=n.bindTapToFullscreen(ae)),ne(s,()=>s.replaceChildren(ae))}return e?.finished_at&&(K="finished",q={id:p,payload:ee(S),finished_at:e.finished_at}),u=n.onDisplayModeChange(()=>P()),K||Ce(),P(),!K&&!le(ee(S),ee(w))&&z(),F}function rt(s){return(Array.isArray(s)?s:[]).map(e=>{let n=e?.detail!=null?String(e.detail).trim():"";return{reps:ye(e?.reps,{integer:!0}),weight:ye(e?.weight),duration_seconds:ye(e?.duration_seconds),distance_meters:ye(e?.distance_meters),detail:n?n.slice(0,100):null,done:!!(e?.done??e?.completed??!1)}})}function jt(s,e){let n=typeof s=="object"&&s!==null&&e===void 0,i=n?s:e||{},o=n?we({sets:[i]}):s||"strength",l=i.duration_seconds??i.duration,d=i.distance_meters??i.distance,k=i.detail??i.note??null;return o==="timed"?[l!=null?`${l}s`:null,i.weight!=null?`${i.weight} kg`:"Bodyweight",k||null].filter(Boolean).join(" \xB7 "):o==="cardio"?[l!=null?`${l}s`:null,d!=null?`${d} m`:null,k||null].filter(Boolean).join(" \xB7 ")||"Logged":o==="bodyweight"?[i.reps!=null?`${i.reps} reps`:null,k||null].filter(Boolean).join(" \xB7 ")||"Logged":[i.reps!=null?`${i.reps} reps`:null,i.weight!=null?`${i.weight} kg`:null,k||null].filter(Boolean).join(" \xB7 ")||"Logged"}function zt(s,e){let n={title:e?.title??"",description:e?.description??null,exercises:(Array.isArray(e?.exercises)?e.exercises:[]).map(i=>({id:i?.id||ce(),name:i?.name??"",kind:i?.kind??null,sets:rt(i?.sets)}))};return{workout_id:s,session:ee(n)}}function Oe(s){return{title:s?.title??"Saved Workout",description:s?.description??null,exercises:(Array.isArray(s?.exercises)?s.exercises:[]).map(e=>{let n=rt(e?.sets);return{id:e?.id||ce(),name:e?.name??"",kind:e?.kind??we({...e,sets:n}),sets:n}})}}function Ut(s){if(!s)return"Saved workout";let e=new Date(s);return Number.isFinite(e.getTime())?e.toLocaleString(void 0,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"Saved workout"}function Vt(s){let e=0,n=0;for(let i of s.exercises||[])for(let o of i.sets||[])e+=1,(o.done??o.completed??!0)&&o.reps&&o.weight&&(n+=Number(o.reps)*Number(o.weight));return{totalSets:e,totalVol:Math.round(n)}}function at(s,e,n){let i=!1,o=()=>{},l=()=>{},d=()=>{i=!0,o(),l()},k=e?.record_id,u=n.getWidgetState?.(),f=!!(k&&u?.recordId===k),D=f&&u?.saved?.id===k?u.saved:null,x=D?.payload??(D?.title!==void 0?D:null),U=Ut(D?.finished_at??e?.finished_at),O=Oe(x??e?.payload),F=!!(f&&u?.deleted),M=!1,p=!1,_=null,b=!1,w=!1,S="",L=!1,I=()=>{_=Oe(O),b=!0,M=!1,S="",L=!1,q()},te=()=>{_=null,b=!1,S="",L=!1,q()};async function R(){if(!(p||w||!k)){p=!0,S="",L=!1,q();try{let y=await n.call("delete_workout",{workout_id:k});if(i)return;if(y?.deleted===!1)throw new Error("Workout could not be deleted from NoriKori.");let c=O.title||"Saved Workout";F=!0,M=!1,p=!1,n.setWidgetState?.({recordId:k,deleted:!0}),n.pushModelContext?.(`Deleted saved workout "${c}" (${k}) from NoriKori.`),q()}catch(y){if(i)return;p=!1,S=y?.message||"Could not delete saved workout. Try again.",L=!0,q()}}}async function $(){if(w||!_)return;let y=zt(k,_);if(!y.session.title||y.session.exercises.length===0||y.session.exercises.some(c=>!c.name||c.sets.length===0)){S="Enter a workout title, exercise names, and at least one set per exercise.",L=!0,q();return}w=!0,S="",L=!1,q();try{let c=await n.call("update_saved_workout",y);if(i)return;O=Oe(c?.payload??y.session),_=null,b=!1,w=!1,S="Updated saved workout in place.",L=!1,n.setWidgetState?.({recordId:k,saved:{id:k,payload:O}}),n.pushModelContext?.(`User updated saved workout "${O.title}" (${k}).`),q()}catch(c){if(i)return;w=!1,S=c?.message||"Could not update saved workout. Try again.",L=!0,q()}}function W(y,c,h){let C=y.kind||we(y),H=qe(C,c,h,{exId:y.id,onFieldInput:(G,ue)=>{c[G]=ue}}),B=t("button",{type:"button",className:`nk-check-btn${c.done?" done":""}`,"aria-pressed":c.done?"true":"false","aria-label":`Toggle set ${h+1} completed`,onClick:G=>{c.done=!c.done,G.currentTarget.classList.toggle("done",c.done),G.currentTarget.setAttribute("aria-pressed",c.done?"true":"false")}},"\u2713");return t("div",{className:`nk-set-grid-${C}`,dataset:{savedSetRow:`${y.id}:${h}`}},t("span",{className:"nk-text-xs nk-strong nk-muted nk-col-center"},`#${h+1}`),...H,t("div",{className:"nk-row",style:"justify-content:center;"},B),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon",style:"width:28px; height:28px; min-height:28px;","aria-label":`Remove set ${h+1}`,disabled:y.sets.length<=1,onClick:()=>{y.sets.length<=1||(y.sets.splice(h,1),q())}},"\xD7"))}function K(y){return b?y.exercises.map((c,h)=>{let C=c.kind||we(c),H=Ne[C]||Ne.strength;return t("section",{className:"nk-ex-card nk-stack-sm",dataset:{savedExId:c.id}},t("div",{className:"nk-between nk-wrap"},t("input",{type:"text",className:"nk-input nk-input-inline nk-flex-1",value:c.name,placeholder:"Exercise name\u2026",required:!0,maxLength:120,"aria-label":"Exercise name",dataset:{savedExName:c.id},onInput:B=>{c.name=B.target.value}}),t("div",{className:"nk-row-sm"},Ke(C,B=>{c.kind=B.target.value,q()}),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":`Remove ${c.name||"exercise"}`,disabled:y.exercises.length<=1,onClick:()=>{y.exercises.length<=1||(y.exercises.splice(h,1),q())}},"\xD7"))),t("div",{className:`nk-set-grid-${C} nk-set-header`},t("span",{className:"nk-col-center"},"Set"),...H.cols.map(B=>t("span",{className:"nk-col-center"},B)),t("span",{className:"nk-col-center"},"Done"),t("span",null)),t("div",{className:"nk-stack-xs"},...c.sets.map((B,G)=>W(c,B,G))),t("div",{className:"nk-row"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",disabled:c.sets.length>=20,onClick:()=>{if(c.sets.length>=20)return;let B=c.sets[c.sets.length-1]||{};c.sets.push({reps:B.reps??null,weight:B.weight??null,duration_seconds:B.duration_seconds??null,distance_meters:B.distance_meters??null,detail:null,done:!0});let G=c.sets.length-1;q(),be(s.querySelector(`[data-saved-set-row="${c.id}:${G}"]`),48)}},"+ Add set")))}):y.exercises.map(c=>{let h=c.kind||we(c),C=Ne[h]?.label||"Strength";return t("details",{className:"nk-ex-card",open:!0},t("summary",{className:"nk-between"},t("span",{className:"nk-strong"},c.name),t("span",{className:"nk-pill nk-pill-muted"},C)),t("div",{className:"nk-stack-xs",style:"margin-top:8px;"},...c.sets.map((H,B)=>t("div",{className:"nk-between nk-text-xs",style:"padding:4px 0; border-bottom:1px solid var(--border);"},t("span",{className:"nk-muted"},`Set ${B+1}`),t("strong",{className:"nk-tabular"},`${jt(h,H)}${H.done?"":" (skipped)"}`)))))})}function q(){if(i)return;l();let y=n.getDisplayMode()==="fullscreen";if(F){let N=O.title||"Saved Workout",V=t("div",{className:"nk-pad-lg nk-stack-sm"},t("div",null,t("span",{className:"nk-pill nk-pill-muted"},"Deleted")),t("p",{className:"nk-strong",style:"margin:0;"},"Workout deleted from NoriKori"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},`"${N}" was permanently removed from your account.`)),J=y?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("div",{className:"nk-row nk-flex-1 nk-min-0"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("h2",{className:"nk-fs-title nk-truncate"},N))),t("div",{className:"nk-fs-main"},t("div",{className:"nk-fs-content"},V))):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},V);y||(l=n.bindTapToFullscreen(J)),ne(s,()=>s.replaceChildren(J));return}let c=b?_:O,{totalSets:h,totalVol:C}=Vt(c),H=b?t("div",{className:"nk-row-sm nk-shrink-0"},t("button",{type:"button",className:"nk-btn nk-btn-primary nk-btn-sm",style:"--nk-action:var(--edition-success);",disabled:w,onClick:()=>{$()}},w?"Saving\u2026":"Save"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",disabled:w,onClick:te},"Cancel")):t("div",{className:"nk-row-sm nk-shrink-0"},t("button",{type:"button",className:"nk-btn nk-btn-sm",disabled:p,onClick:I},"\u270E Edit"),k?t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",style:"color:var(--negative-text);",disabled:p,dataset:{action:"delete-workout"},onClick:()=>{M=!0,S="",L=!1,q()}},"Delete"):null),B=b?t("div",{className:"nk-stack-xs"},t("input",{type:"text",className:"nk-input",style:"font-weight:700;",value:c.title,placeholder:"Workout title\u2026",required:!0,maxLength:120,"aria-label":"Workout title",onInput:N=>{c.title=N.target.value}}),t("input",{type:"text",className:"nk-input",value:c.description||"",placeholder:"Workout notes (optional)\u2026",maxLength:500,"aria-label":"Workout notes",onInput:N=>{c.description=N.target.value}})):null,G=b?t("button",{type:"button",className:"nk-btn",disabled:c.exercises.length>=20,onClick:()=>{if(c.exercises.length>=20)return;let N=ce();c.exercises.push({id:N,name:"",kind:"strength",sets:[{reps:8,weight:null,duration_seconds:null,distance_meters:null,detail:null,done:!0}]}),q();let V=s.querySelector(`[data-saved-ex-name="${N}"]`);V?.focus?.({preventScroll:!0}),be(V?.closest?.(".nk-ex-card")??V,72)}},"+ Add exercise"):null,ue=!b&&M?Ee({message:"Delete this saved workout permanently?",busy:p,dataset:{confirmDeleteWorkout:""},confirmDataset:{action:"confirm-delete-workout"},cancelDataset:{action:"cancel-delete-workout"},onConfirm:()=>{R()},onCancel:()=>{M=!1,q()}}):null,r=S?t("div",{className:`nk-banner ${L?"nk-banner-danger":""} nk-text-xs`,role:"status"},S):null,g=t("div",{className:`${y?"nk-fs-content ":""}nk-stack`},ue,r,B,!b&&c.description?t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},c.description):null,t("div",{className:"nk-text-xs nk-muted nk-tabular"},`${h} structured sets \xB7 ${C.toLocaleString()} kg volume`),t("div",{className:"nk-stack-sm"},...K(c)),G),T=y?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("div",{className:"nk-row nk-flex-1 nk-min-0"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("div",{className:"nk-min-0 nk-flex-1"},t("div",{className:"nk-row-sm nk-wrap"},t("span",{className:"nk-pill nk-pill-saved"},"\u2713 Saved"),t("span",{className:"nk-text-xs nk-muted"},U)),t("h2",{className:"nk-fs-title nk-truncate"},c.title||"Saved Workout"))),H),t("div",{className:"nk-fs-main",dataset:{scrollKey:"fs-recap"}},g)):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},t("div",{className:"nk-card-header"},t("div",{className:"nk-min-0 nk-stack-xs nk-flex-1"},t("div",{className:"nk-row-sm nk-wrap"},t("span",{className:"nk-pill nk-pill-saved"},"\u2713 Saved"),t("span",{className:"nk-text-xs nk-muted"},U)),t("h3",{className:"nk-card-title"},c.title||"Saved Workout")),H),t("div",{className:"nk-pad"},g));y||(l=n.bindTapToFullscreen(T)),ne(s,()=>s.replaceChildren(T))}return o=n.onDisplayModeChange(()=>q()),q(),d}function ct(s){return!!(s?.draft_conflict||s?.active_draft)}function dt(s){let e=s?.description!=null?String(s.description).trim():"";return{name:String(s?.name??"").trim().slice(0,120),description:e?e.slice(0,500):null,items:(Array.isArray(s?.items)?s.items:[]).map(n=>({ex:String(n?.ex??"").trim().slice(0,120),sets:Math.max(1,Math.min(20,Math.round(Number(n?.sets)||1))),reps:Math.max(1,Math.min(100,Math.round(Number(n?.reps)||1)))}))}}function ut(s,e){return{plan_id:s,plan:dt(e)}}function He(s,e,n){if(!Array.isArray(s)||e<0||e>=s.length)return Array.isArray(s)?[...s]:[];let i=e;if(n==="top")i=0;else if(n==="up")i=Math.max(0,e-1);else if(n==="down")i=Math.min(s.length-1,e+1);else if(typeof n=="number"&&Number.isInteger(n)){if(n<0||n>=s.length)return[...s];i=n}if(i===e)return[...s];let o=[...s],[l]=o.splice(e,1);return o.splice(i,0,l),o}function ft(s){return!s?.name?.trim()||!Array.isArray(s.items)||s.items.length===0||s.items.length>20?!1:s.items.every(e=>{let n=Number(e?.sets),i=Number(e?.reps);return String(e?.ex??"").trim().length>0&&Number.isInteger(n)&&n>=1&&n<=20&&Number.isInteger(i)&&i>=1&&i<=100})}function lt(s){return s?typeof s=="string"?s:typeof s=="object"&&s.day?typeof s.slot_index=="number"?`${s.day} \xB7 Slot ${s.slot_index+1}`:String(s.day):"":""}function Ie(s){return{id:s?.id??null,name:s?.name??"",description:s?.description??null,schedule:s?.schedule??null,items:(Array.isArray(s?.items)?s.items:[]).map(e=>({_lid:e._lid||ce(),ex:e.ex??"",sets:e.sets??3,reps:e.reps??8}))}}function pt(s,e,n,{onMove:i,onRemove:o,nameDataset:l,dragState:d=null}){let k={className:"nk-ex-card nk-between nk-wrap",style:"padding:9px 11px;"};d&&Object.assign(k,{draggable:!0,dataset:{planItemIdx:e,planItemId:s._lid},onPointerdown:f=>{d.lastPointerTarget=f.target},onDragstart:f=>{if(d.lastPointerTarget?.closest?.("input, select, textarea, button")){f.preventDefault();return}d.dragIndex=e,u.classList.add("dragging"),f.dataTransfer&&(f.dataTransfer.effectAllowed="move",f.dataTransfer.setData("text/plain",String(e)))},onDragend:()=>{d.dragIndex=null,u.classList.remove("dragging"),d.clearHighlights()},onDragover:f=>{f.preventDefault(),d.dragIndex!==null&&d.dragIndex!==e&&u.classList.add("drag-over")},onDragleave:()=>u.classList.remove("drag-over"),onDrop:f=>{if(f.preventDefault(),u.classList.remove("drag-over"),d.dragIndex===null||d.dragIndex===e)return;let D=d.dragIndex;d.dragIndex=null,d.onDrop(D,e)}});let u=t("div",k,t("div",{className:"nk-row-sm nk-flex-1",style:"min-width:150px;"},d?t("span",{className:"nk-drag-handle",title:"Drag to reorder","aria-label":"Drag to reorder"},"\u283F"):null,t("input",{type:"text",className:"nk-input nk-flex-1",style:"min-height:32px;",value:s.ex,placeholder:"Exercise name\u2026",required:!0,maxLength:120,"aria-label":`Exercise ${e+1} name`,dataset:{[l]:s._lid},onInput:f=>{s.ex=f.target.value}})),t("div",{className:"nk-row-sm"},t("input",{type:"number",min:1,max:20,className:"nk-input nk-input-compact",style:"width:50px;",value:s.sets,"aria-label":`Exercise ${e+1} sets`,onInput:f=>{s.sets=f.target.value===""?"":Number(f.target.value)}}),t("span",{className:"nk-text-xs nk-muted"},"\xD7"),t("input",{type:"number",min:1,max:100,className:"nk-input nk-input-compact",style:"width:56px;",value:s.reps,"aria-label":`Exercise ${e+1} reps`,onInput:f=>{s.reps=f.target.value===""?"":Number(f.target.value)}}),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":`Move exercise ${e+1} up`,disabled:e===0,onClick:()=>i(e,"up")},"\u2191"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":`Move exercise ${e+1} down`,disabled:e===n-1,onClick:()=>i(e,"down")},"\u2193"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":`Remove exercise ${e+1}`,disabled:n<=1,onClick:()=>o(e)},"\xD7")));return u}function mt({existingTitle:s,message:e,busy:n,onForceStart:i,onResume:o,onCancel:l}){return t("div",{className:"nk-banner nk-banner-warning nk-stack-sm"},t("div",{className:"nk-strong nk-text-xs",style:"color:var(--warning);"},`Unfinished workout in progress: "${s}"`),t("p",{className:"nk-text-xs",style:"margin:0;"},e),t("div",{className:"nk-row nk-wrap"},t("button",{type:"button",className:"nk-btn nk-btn-primary nk-btn-sm",disabled:n,onClick:i},n?"Starting\u2026":"Discard old & start this"),t("button",{type:"button",className:"nk-btn nk-btn-sm",disabled:n,onClick:o},"Resume old draft"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",disabled:n,onClick:l},"Cancel")))}function Yt(s,e,n,i){let o=!1,l=()=>{},d=()=>{},k=()=>{o=!0,l(),d()},u=$=>{typeof i=="function"?i($):(k(),$?.widget==="workout-template"||$?.widget==="workout-plans"?Ae(s,$,n):Se(s,$,n))},f=null,D=e?.record_id,x=Ie(e?.payload);x.items.length===0&&x.items.push({_lid:ce(),ex:"",sets:3,reps:8});let U=!1,O=!1,F=!1,M=!1,p=!1,_="",b=!1,w=null,S={dragIndex:null,lastPointerTarget:null,clearHighlights:()=>{for(let $ of s.querySelectorAll(".drag-over"))$.classList.remove("drag-over")},onDrop:($,W)=>{x.items=He(x.items,$,W),R()}};async function L({startAfter:$=!1}={}){if(p)return;if(!ft(x)){_="Fill in the plan name, exercise names, sets (1\u201320), and reps (1\u2013100).",b=!0,R();return}let W=!!f;p=!0,F=!1,_="",b=!1,w=null,R();try{let K=W?await n.call("update_workout_plan",ut(f,x)):await n.call("save_workout_plan",{record_id:D,plan:dt(x)});if(o)return;if(f=K?.id||f||D,x.name=K?.name||x.name,n.pushModelContext?.(`User ${W?"updated":"saved"} workout plan "${x.name}" (${f}).`),!$){p=!1,_=W?`Updated "${x.name}" in place.`:`Saved "${x.name}" to NoriKori.`,b=!1,R();return}let q=await n.call("start_workout_plan",{plan_id:f,replace_existing:!1});if(o)return;if(ct(q)){p=!1,w={existing:q.draft_conflict.existing,requested_plan_id:f,requested_name:x.name},R();return}u(q)}catch(K){if(o)return;p=!1,_=K?.message||"Save unconfirmed. You can retry from this card.",b=!0,R()}}async function I(){if(!(p||!w)){p=!0,_="",b=!1,R();try{let $=await n.call("start_workout_plan",{plan_id:w.requested_plan_id,replace_existing:!0});o||u($)}catch($){if(o)return;p=!1,_=$?.message||"Could not start workout. Try again.",b=!0,R()}}}async function te(){if(!(p||!f)){p=!0,M=!0,_="",b=!1,R();try{let $=await n.call("delete_workout_plan",{plan_id:f});if(o)return;if($?.deleted===!1)throw new Error("Could not delete workout template.");let W=f;O=!0,F=!1,p=!1,M=!1,n.pushModelContext?.(`Deleted workout template "${x.name||"Workout Plan"}" (${W}) from NoriKori.`),R()}catch($){if(o)return;p=!1,M=!1,_=$?.message||"Could not delete workout template. Try again.",b=!0,R()}}}function R(){if(o)return;d();let $=n.getDisplayMode()==="fullscreen";if(O){let h=x.name||"Workout Plan",C=t("div",{className:"nk-pad-lg nk-stack-sm"},t("div",null,t("span",{className:"nk-pill nk-pill-muted"},"Deleted")),t("p",{className:"nk-strong",style:"margin:0;"},"Template deleted from NoriKori"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},`"${h}" was permanently removed from your workout library.`)),H=$?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("div",{className:"nk-row nk-flex-1 nk-min-0"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("h2",{className:"nk-fs-title nk-truncate"},h))),t("div",{className:"nk-fs-main"},t("div",{className:"nk-fs-content"},C))):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},C);$||(d=n.bindTapToFullscreen(H)),ne(s,()=>s.replaceChildren(H));return}if(U){let h=t("div",{className:"nk-pad-lg nk-stack-sm"},t("div",null,t("span",{className:"nk-pill nk-pill-muted"},"Discarded")),t("p",{className:"nk-strong",style:"margin:0;"},"Plan closed without saving"),t("button",{type:"button",className:"nk-btn nk-btn-sm",onClick:()=>{U=!1,R()}},"Restore draft")),C=$?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("h2",{className:"nk-fs-title"},"Workout Plan")),t("div",{className:"nk-fs-main"},t("div",{className:"nk-fs-content"},h))):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},h);$||(d=n.bindTapToFullscreen(C)),ne(s,()=>s.replaceChildren(C));return}let W=w?mt({existingTitle:w.existing?.payload?.title||"Active workout",message:`Plan "${w.requested_name}" is saved. Discard the old unfinished draft and start this one, or resume your existing draft?`,busy:p,onForceStart:()=>{I()},onResume:()=>u(w.existing),onCancel:()=>{w=null,R()}}):null,K=_?t("div",{className:`nk-banner ${b?"nk-banner-danger":""} nk-text-xs`,role:"status"},_):null,q=t("div",{className:`${$?"nk-fs-content ":""}nk-stack`},W,K,t("div",{className:"nk-stack-xs"},t("input",{type:"text",className:"nk-input",style:"font-weight:700;",value:x.name,placeholder:"Plan name\u2026",required:!0,maxLength:120,"aria-label":"Plan name",onInput:h=>{x.name=h.target.value}}),t("input",{type:"text",className:"nk-input",value:x.description||"",placeholder:"Notes (optional)\u2026",maxLength:500,"aria-label":"Plan notes",onInput:h=>{x.description=h.target.value}})),t("div",{className:"nk-stack-xs"},...x.items.map((h,C)=>pt(h,C,x.items.length,{nameDataset:"planItemName",dragState:S,onMove:(H,B)=>{x.items=He(x.items,H,B),R()},onRemove:H=>{x.items.length<=1||(x.items.splice(H,1),R())}}))),t("div",{className:"nk-row nk-wrap"},t("button",{type:"button",className:"nk-btn",disabled:p||x.items.length>=20,onClick:()=>{if(x.items.length>=20)return;let h={_lid:ce(),ex:"",sets:3,reps:8};x.items.push(h),R();let C=s.querySelector(`[data-plan-item-name="${h._lid}"]`);C?.focus?.({preventScroll:!0}),be(C?.closest?.(".nk-ex-card")??C,72)}},"+ Add exercise")),t("div",{className:"nk-row nk-wrap"},t("button",{type:"button",className:"nk-btn",disabled:p,onClick:()=>{L({startAfter:!1})}},f?"Update template":"Save template"),t("button",{type:"button",className:"nk-btn nk-btn-primary nk-flex-1",disabled:p,onClick:()=>{L({startAfter:!0})}},p?"Starting\u2026":"Save & Start \u2192"),f&&!F?t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",style:"color:var(--negative-text);",disabled:p,dataset:{action:"delete-template"},onClick:()=>{F=!0,_="",b=!1,R()}},"Delete template"):null),f&&F?Ee({message:`Delete template "${x.name||"Workout Plan"}"?`,busy:M,dataset:{confirmDeleteTemplate:""},confirmDataset:{action:"confirm-delete-template"},cancelDataset:{action:"cancel-delete-template"},onConfirm:()=>{te()},onCancel:()=>{F=!1,R()}}):null),y=f?null:t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon",title:"Discard without saving","aria-label":"Discard without saving",disabled:p,onClick:()=>{U=!0,n.pushModelContext?.(`User closed unsaved workout plan "${x.name||"Plan"}" without saving.`),R()}},"\xD7"),c=$?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("div",{className:"nk-row nk-flex-1 nk-min-0"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("div",{className:"nk-row-sm nk-min-0 nk-flex-1"},t("h2",{className:"nk-fs-title nk-truncate"},x.name||"Workout Plan"),f?t("span",{className:"nk-pill nk-pill-saved"},"\u2713 Saved"):null)),y),t("div",{className:"nk-fs-main",dataset:{scrollKey:"fs-plan-builder"}},q)):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},t("div",{className:"nk-card-header"},t("div",{className:"nk-min-0 nk-stack-xs nk-flex-1"},t("div",{className:"nk-row-sm nk-wrap"},t("span",{className:"nk-pill nk-pill-fitness"},"Workout Plan"),f?t("span",{className:"nk-pill nk-pill-saved"},"\u2713 Saved"):null),t("h3",{className:"nk-card-title"},x.name||"Workout Plan")),y),t("div",{className:"nk-pad"},q));$||(d=n.bindTapToFullscreen(c)),ne(s,()=>s.replaceChildren(c))}return l=n.onDisplayModeChange(()=>R()),R(),k}function Xt(s,e,n,i){let o=!1,l=()=>{},d=()=>{},k=()=>{o=!0,l(),d()},u=c=>{typeof i=="function"?i(c):(k(),c?.widget==="workout-template"||c?.widget==="workout-plans"?Ae(s,c,n):Se(s,c,n))},f=(Array.isArray(e?.records)?e.records:[]).map(Ie),D=e?.next_offset??null,x=e?.active_draft??null,U=f[0]?.id??null,O=null,F=null,M=null,p=!1,_=null,b=null,w=!1,S=!1,L="",I=!1,te=()=>f.find(c=>c.id===U)||f[0]||null;async function R(){if(!w){if(b){u(b);return}w=!0,L="",I=!1,y();try{let c=await n.call("resume_workout_session",{});o||u(c)}catch(c){if(o)return;w=!1,x=null,_=null,b=null,L=c?.message||"No active draft found.",I=!0,y()}}}async function $(c,{replaceExisting:h=!1}={}){if(!(!c||w)){if(!h&&x){_=c.id,b=null,L="",y();return}w=!0,L="",I=!1,y();try{let C=await n.call("start_workout_plan",{plan_id:c.id,replace_existing:h});if(o)return;if(ct(C)){w=!1,_=c.id,b=C.draft_conflict.existing,x={id:C.draft_conflict.existing?.record_id,title:C.draft_conflict.existing?.payload?.title||"Active workout"},y();return}u(C)}catch(C){if(o)return;w=!1,L=C?.message||"Could not start workout plan. Try again.",I=!0,y()}}}async function W(c){if(!(w||!F)){if(!ft(F)){L="Fill in the plan name, exercise names, sets (1\u201320), and reps (1\u2013100).",I=!0,y();return}w=!0,L="",I=!1,y();try{let h=ut(c,F),C=await n.call("update_workout_plan",h);if(o)return;let H=f.findIndex(B=>B.id===c);H>=0&&(f[H]={...f[H],name:C?.name||h.plan.name,description:h.plan.description,items:h.plan.items.map(B=>({...B,_lid:ce()}))}),O=null,F=null,w=!1,L=`Updated "${h.plan.name}" in place.`,I=!1,n.pushModelContext?.(`User updated saved plan "${h.plan.name}" (${c}) in place.`),y()}catch(h){if(o)return;w=!1,L=h?.message||"Could not update plan. Try again.",I=!0,y()}}}async function K(c){if(!(!c||w)){w=!0,p=!0,L="",I=!1,y();try{let h=await n.call("delete_workout_plan",{plan_id:c.id});if(o)return;if(h?.deleted===!1)throw new Error("Could not delete workout plan.");let C=f.findIndex(B=>B.id===c.id);C>=0&&f.splice(C,1),O=null,F=null,M=null,_=null,b=null,U=(f[C]||f[C-1]||f[0]||null)?.id??null,w=!1,p=!1,L=`Deleted "${c.name}".`,I=!1,n.pushModelContext?.(`Deleted workout plan "${c.name}" (${c.id}) from NoriKori.`),y()}catch(h){if(o)return;w=!1,p=!1,L=h?.message||"Could not delete workout plan. Try again.",I=!0,y()}}}async function q(){if(!(S||D==null)){S=!0,y();try{let c=await n.call("list_workout_plans",{offset:D});if(o)return;let h=new Set(f.map(C=>C.id));for(let C of c?.records||[])h.has(C.id)||f.push(Ie(C));D=c?.next_offset??null,c?.active_draft!==void 0&&(x=c.active_draft)}catch(c){o||(L=c?.message||"Could not load more plans.",I=!0)}finally{S=!1,o||y()}}}function y(){if(o)return;d();let c=n.getDisplayMode()==="fullscreen",h=te(),C=!!(h&&_===h.id&&x),H=x&&!C?t("div",{className:"nk-banner nk-between nk-wrap"},t("div",{className:"nk-text-xs"},t("strong",null,`Active workout: "${x.title}"`),t("span",{className:"nk-muted",style:"margin-left:6px;"},"In progress")),t("button",{type:"button",className:"nk-btn nk-btn-sm",disabled:w,onClick:()=>{R()}},"Resume \u2192")):null,B=L?t("div",{className:`nk-banner ${I?"nk-banner-danger":""} nk-text-xs`,role:"status"},L):null,G;if(!h)G=t("div",{className:`${c?"nk-fs-content ":""}nk-stack-sm`},H,B,t("p",{className:"nk-strong",style:"margin:0;"},"No saved workout plans yet"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},"Pick your exercises and sets. Nothing is saved until you choose Save template."),t("button",{type:"button",className:"nk-btn nk-btn-primary",dataset:{action:"create-workout-plan"},disabled:w,onClick:async()=>{if(!w){w=!0,L="",y();try{let r=await n.call("show_workout_template",{});o||u(r)}catch(r){if(o)return;w=!1,L=r?.message||"Could not open a new plan.",I=!0,y()}}}},"Create a workout plan"));else{let r=O===h.id&&F,g=r?F:h,T=C?mt({existingTitle:x.title,message:`Start "${h.name}" cleanly or resume your previous draft?`,busy:w,onForceStart:()=>{$(h,{replaceExisting:!0})},onResume:()=>{R()},onCancel:()=>{_=null,b=null,y()}}):null,N=t("div",{className:"nk-stack-xs"},...f.map(Y=>{let Q=Y.id===h.id,de=lt(Y.schedule);return t("button",{type:"button",className:`nk-tpl-item${Q?" active":""}`,onClick:()=>{U=Y.id,O=null,F=null,M=null,_=null,b=null,L="",y()}},t("div",{className:"nk-between"},t("span",{className:"nk-strong nk-text-sm"},Y.name),t("span",{className:"nk-pill nk-pill-muted"},String(Y.items.length))),de?t("div",{className:"nk-text-xs nk-muted",style:"margin-top:2px;"},de):null)}),D!=null?t("button",{type:"button",className:"nk-btn nk-btn-sm nk-btn-full",disabled:S,onClick:()=>{q()}},S?"Loading\u2026":"Load more plans"):null),J=[lt(h.schedule),g.description].filter(Boolean),ie=t("div",{className:"nk-between nk-wrap"},t("div",{className:"nk-min-0 nk-flex-1 nk-stack-xs"},r?t("input",{type:"text",className:"nk-input",style:"font-weight:700;",value:g.name,placeholder:"Plan name\u2026",required:!0,maxLength:120,"aria-label":"Plan name",onInput:Y=>{g.name=Y.target.value}}):t("h3",{className:"nk-card-title"},g.name),r?t("input",{type:"text",className:"nk-input",value:g.description||"",placeholder:"Notes (optional)\u2026",maxLength:500,"aria-label":"Plan notes",onInput:Y=>{g.description=Y.target.value}}):J.length?t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},J.join(" \xB7 ")):null),t("div",{className:"nk-row-sm nk-shrink-0"},r?[t("button",{type:"button",className:"nk-btn nk-btn-primary nk-btn-sm",style:"--nk-action:var(--edition-success);",disabled:w,onClick:()=>{W(h.id)}},w?"Saving\u2026":"Save in place"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",disabled:w,onClick:()=>{O=null,F=null,L="",y()}},"Cancel")]:[t("button",{type:"button",className:"nk-btn nk-btn-sm",disabled:w,onClick:()=>{O=h.id,F=Ie(h),M=null,_=null,b=null,L="",y()}},"\u270E Edit"),t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-sm",style:"color:var(--negative-text);",disabled:w,dataset:{action:"delete-plan"},onClick:()=>{M=h.id,_=null,b=null,L="",I=!1,y()}},"Delete")])),he=!r&&M===h.id?Ee({message:`Delete template "${h.name}"?`,busy:p,dataset:{confirmDeletePlan:h.id},confirmDataset:{action:"confirm-delete-plan"},cancelDataset:{action:"cancel-delete-plan"},onConfirm:()=>{K(h)},onCancel:()=>{M=null,y()}}):null,fe=t("div",{className:"nk-stack-xs"},...g.items.map((Y,Q)=>r?pt(Y,Q,g.items.length,{nameDataset:"editTplItemName",onMove:(de,z)=>{F.items=He(F.items,de,z),y()},onRemove:de=>{F.items.length<=1||(F.items.splice(de,1),y())}}):t("div",{className:"nk-ex-card nk-between",style:"padding:9px 11px;"},t("span",{className:"nk-strong nk-text-sm"},`${Q+1}. ${Y.ex}`),t("span",{className:"nk-pill nk-pill-muted"},`${Y.sets} \xD7 ${Y.reps} reps`)))),pe=r?t("div",{className:"nk-stack-xs"},t("button",{type:"button",className:"nk-btn nk-btn-sm",disabled:w||g.items.length>=20,onClick:()=>{if(g.items.length>=20)return;let Y={_lid:ce(),ex:"",sets:3,reps:8};F.items.push(Y),y();let Q=s.querySelector(`[data-edit-tpl-item-name="${Y._lid}"]`);Q?.focus?.({preventScroll:!0}),be(Q?.closest?.(".nk-ex-card")??Q,72)}},"+ Add exercise"),t("p",{className:"nk-text-xs nk-muted",style:"margin:0;"},"Updates this saved plan directly \u2014 no duplicate copy.")):t("button",{type:"button",className:"nk-btn nk-btn-primary nk-btn-full",disabled:w,onClick:()=>{$(h,{replaceExisting:!1})}},w?"Starting\u2026":`Start "${h.name}" \u2192`);G=t("div",{className:`${c?"nk-fs-content-wide ":""}nk-stack`},H,B,t("div",{className:"nk-tpl-grid"},N,t("div",{className:"nk-stack"},T,ie,he,fe,pe)))}let ue=c?t("section",{className:"nk-card nk-card-fs nk-fs-shell",dataset:{pillar:"fitness"}},t("header",{className:"nk-fs-header"},t("div",{className:"nk-row nk-flex-1"},t("button",{type:"button",className:"nk-btn nk-btn-ghost nk-btn-icon","aria-label":"Exit expanded view",onClick:()=>n.exitFullscreen()},"\u2039"),t("h2",{className:"nk-fs-title"},"Saved Workout Library"))),t("div",{className:"nk-fs-main",dataset:{scrollKey:"fs-tpl"}},G)):t("section",{className:"nk-card nk-tappable-widget",dataset:{pillar:"fitness"}},t("div",{className:"nk-card-header"},t("div",{className:"nk-stack-xs"},t("span",{className:"nk-pill nk-pill-fitness"},`Saved Plans (${f.length})`),t("h3",{className:"nk-card-title"},"Workout Library"))),t("div",{className:"nk-pad"},G));c||(d=n.bindTapToFullscreen(ue)),ne(s,()=>s.replaceChildren(ue))}return l=n.onDisplayModeChange(()=>y()),y(),k}function Ae(s,e,n,i){return e?.widget==="workout-template"?Yt(s,e,n,i):Xt(s,e,n,i)}function Gt(s,e,n,i){return e?.finished_at&&!e?.draft_conflict?at(s,e,n,i):Se(s,e,n,i)}var Jt={"workout-template":Ae,"workout-plans":Ae,"workout-session":Gt};typeof document<"u"&&typeof window<"u"&&Qe(Jt,{capabilities:{tools:{listChanged:!0}}});
+
+  </script>
+</body>
+</html>
